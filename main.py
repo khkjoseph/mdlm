@@ -7,6 +7,12 @@ import omegaconf # type: ignore
 import rich.syntax # type: ignore
 import rich.tree # type: ignore
 import torch # type: ignore
+from pathlib import Path
+
+print(
+    f"[DEV VERSION] Executing: {Path(__file__).resolve()}",
+    flush=True,
+)
 
 import dataloader
 import diffusion
