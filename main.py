@@ -12,6 +12,8 @@ import dataloader
 import diffusion
 import utils
 
+print("[DEV VERSION] Running mdlm-analysis branch")
+
 omegaconf.OmegaConf.register_new_resolver(
   'cwd', os.getcwd)
 omegaconf.OmegaConf.register_new_resolver(
