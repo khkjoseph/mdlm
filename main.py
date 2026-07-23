@@ -190,6 +190,7 @@ def main(config):
   """Main entry point for training."""
   
   print("[DEV VERSION] Running mdlm-analysis branch")
+  
   L.seed_everything(config.seed)
   _print_config(config, resolve=True, save_cfg=True)
   
