@@ -1,12 +1,12 @@
 import os
 
-import fsspec
-import hydra
-import lightning as L
-import omegaconf
-import rich.syntax
-import rich.tree
-import torch
+import fsspec # type: ignore
+import hydra # type: ignore
+import lightning as L # type: ignore
+import omegaconf # type: ignore
+import rich.syntax # type: ignore
+import rich.tree # type: ignore
+import torch # type: ignore
 
 import dataloader
 import diffusion
