@@ -1,0 +1,15 @@
+diff --git a/models/__init__.py b/models/__init__.py
+index 5606453..9ad9ca5 100644
+--- a/models/__init__.py
++++ b/models/__init__.py
+@@ -1,4 +1,9 @@
+ from . import dit
+-from . import dimamba
+ from . import ema
+ from . import autoregressive
++
++try:
++	from . import dimamba
++except ImportError as exc:
++	dimamba = None
++	print(f"Optional DiMamba backbone unavailable: {exc}")

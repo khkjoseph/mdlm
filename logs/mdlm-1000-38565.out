@@ -1,0 +1,179 @@
+Job ID: 38565
+Host: log-node03
+Thu Jul 23 15:51:47 KST 2026
+Thu Jul 23 15:51:47 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.95.05              Driver Version: 580.95.05      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3090        On  |   00000000:9E:00.0 Off |                  N/A |
+| 30%   27C    P8             21W /  350W |       0MiB /  24576MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Torch: 2.2.2+cu121
+Torch CUDA: 12.1
+GPU: NVIDIA GeForce RTX 3090
+CUDA available: True
+Optional DiMamba backbone unavailable: No module named 'causal_conv1d'
+CONFIG
+├── mode
+│   └── sample_eval                                                             
+├── diffusion
+│   └── absorbing_state                                                         
+├── backbone
+│   └── hf_dit                                                                  
+├── parameterization
+│   └── subs                                                                    
+├── time_conditioning
+│   └── False                                                                   
+├── T
+│   └── 0                                                                       
+├── subs_masking
+│   └── False                                                                   
+├── seed
+│   └── 1                                                                       
+├── loader
+│   └── global_batch_size: 512                                                  
+│       eval_global_batch_size: 512                                             
+│       batch_size: 512                                                         
+│       eval_batch_size: 1                                                      
+│       num_workers: 0                                                          
+│       pin_memory: true                                                        
+│                                                                               
+├── sampling
+│   └── predictor: ddpm_cache                                                   
+│       steps: 1000                                                             
+│       noise_removal: true                                                     
+│       num_sample_batches: 10                                                  
+│       num_sample_log: 2                                                       
+│       semi_ar: false                                                          
+│       stride_length: 1                                                        
+│       num_strides: 1                                                          
+│                                                                               
+├── training
+│   └── ema: 0.9999                                                             
+│       antithetic_sampling: true                                               
+│       importance_sampling: false                                              
+│       sampling_eps: 0.001                                                     
+│       change_of_variables: false                                              
+│                                                                               
+├── eval
+│   └── checkpoint_path: kuleshov-group/mdlm-owt                                
+│       disable_ema: false                                                      
+│       compute_generative_perplexity: false                                    
+│       perplexity_batch_size: 8                                                
+│       compute_perplexity_on_sanity: false                                     
+│       gen_ppl_eval_model_name_or_path: gpt2-large                             
+│       generate_samples: true                                                  
+│                                                                               
+├── optim
+│   └── weight_decay: 0                                                         
+│       lr: 0.0003                                                              
+│       beta1: 0.9                                                              
+│       beta2: 0.999                                                            
+│       eps: 1.0e-08                                                            
+│                                                                               
+├── trainer
+│   └── _target_: lightning.Trainer                                             
+│       accelerator: cuda                                                       
+│       num_nodes: 1                                                            
+│       devices: 1                                                              
+│       accumulate_grad_batches: 1                                              
+│       gradient_clip_val: 1.0                                                  
+│       precision: bf16                                                         
+│       num_sanity_val_steps: 2                                                 
+│       max_steps: 1000000                                                      
+│       log_every_n_steps: 10                                                   
+│       limit_train_batches: 1.0                                                
+│       limit_val_batches: 1.0                                                  
+│       val_check_interval: 10000                                               
+│                                                                               
+├── wandb
+│   └── project: text-diffusion                                                 
+│       notes: Mulan for text                                                   
+│       group: null                                                             
+│       job_type: null                                                          
+│       name: null                                                              
+│       id: None_1                                                              
+│       tags:                                                                   
+│       - loglinear                                                             
+│       - openwebtext-train                                                     
+│       - openwebtext-valid                                                     
+│       offline: true                                                           
+│                                                                               
+├── checkpointing
+│   └── save_dir: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.23/1552
+│       resume_from_ckpt: true                                                  
+│       resume_ckpt_path: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07
+│                                                                               
+├── callbacks
+│   └── checkpoint_every_n_steps:                                               
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         save_top_k: -1                                                        
+│         save_last: true                                                       
+│         dirpath: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.23/155
+│         verbose: true                                                         
+│         auto_insert_metric_name: false                                        
+│         every_n_train_steps: 500                                              
+│       checkpoint_monitor:                                                     
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         monitor: val/nll                                                      
+│         mode: min                                                             
+│         save_top_k: 1                                                         
+│         save_last: false                                                      
+│         dirpath: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.23/155
+│         filename: best                                                        
+│         auto_insert_metric_name: false                                        
+│         verbose: true                                                         
+│       learning_rate_monitor:                                                  
+│         _target_: lightning.pytorch.callbacks.LearningRateMonitor             
+│         logging_interval: step                                                
+│                                                                               
+├── data
+│   └── train: openwebtext-train                                                
+│       valid: openwebtext-valid                                                
+│       tokenizer_name_or_path: gpt2                                            
+│       cache_dir: /share/kuleshov/ssahoo/textdiffusion/data                    
+│       wrap: true                                                              
+│       streaming: false                                                        
+│                                                                               
+├── model
+│   └── name: small                                                             
+│       type: ddit                                                              
+│       hidden_size: 768                                                        
+│       cond_dim: 128                                                           
+│       length: 1024                                                            
+│       n_blocks: 12                                                            
+│       n_heads: 12                                                             
+│       scale_by_sigma: true                                                    
+│       dropout: 0.1                                                            
+│       tie_word_embeddings: false                                              
+│                                                                               
+├── strategy
+│   └── _target_: lightning.pytorch.strategies.DDPStrategy                      
+│       find_unused_parameters: false                                           
+│                                                                               
+├── noise
+│   └── type: loglinear                                                         
+│       sigma_min: 0.0001                                                       
+│       sigma_max: 20                                                           
+│                                                                               
+└── lr_scheduler
+    └── _target_: transformers.get_constant_schedule_with_warmup                
+        num_warmup_steps: 2500                                                  
+                                                                                
+[2026-07-23 15:52:01,798][__main__][INFO] - Generating samples.
+Text samples: ['<|endoftext|> as it may be, Google says, but more importantly, it\'s an online search engine.\n\nWhat will consumers use? And so, how do data and services fit all in the cloud?\n\nGoogle has built an amazing ecosystem, giving search companies with the control to market new technologies, insights and services that result in better user experiences.\n\nGoogle was a big win for the technology, and Page says taking a lead can approach the Web in any way it fetishes. "I\'d pit you against Bing, with who is doing better in a lot of areas," he says. "There\'s just so much satisfaction in someone with content running the engine."\n\nAndrew Smith is a Research Scientist (July 2009: 512 days of work spent) and also an engineer: he runs Research and Development at Google and is Creative Director for Chrome. In case you team search through Google\'s product pages. Follow Andrew on Twitter for updates or participate on web forums.<|endoftext|>States held by the federal government will be hardest to navigate under a proposed national climate treaty.\n\nWhile critics slam President Donald Trump’s withdrawal from the Paris Climate Accord, similar bills proposed by some Democratic lawmakers in Congress have already met with resistance and popular.\n\nAround the world, vast corporations are building infrastructure for the nation’s future, in large part due to some voters choose to defer to public financing — and the environmental policies that deal with the improvements — when they are built.\n\nEven in the West, however, high temperatures and extreme weather events has continued to make it difficult to keep President Trump in office.\n\n“We are going to live through climate regulation in the future. In the arena that is talks about states, the federal government will be involved.”\n\nScott Pruitt, chief of the U.S. Environmental Protection Agency in Utah, announced Friday that a nonbinding measure emerges in local government bodies that may face a specific lawsuit by the commission, and action by other large cities and other states will have stakes in the ground.\n\n“There are a lot more cities, jurisdictions that should do more," Pruitt in Meetup Now said “There are definitely going to be a lot more pre-emptive lawsuits from states that have a lot of climate responsibility.”\n\nA proposed treaty would cap pollution nationwide as human-caused carbon-trapping carbon emissions continue to damage the planet. The treaty would be law, not words, and people who signed the treaty would have to tablish their tax dollars and property.\n\nAccording to many studies, it would cut roughly 90 percent federal public funding, and would cut the U.S. economy by as much as an estimated $8 trillion.\n\nLimitations on sharply cutting carbon emissions have left many environmentalists concerned that the deal is not needed to prevent some of the worst effects of climate change.\n\nOpponents of the Paris accord were dissuaded by politically conservative legislators in the United States, who argued that the accord will only tackle "greenhouse gas damages" and can address “the adverse consequences.”\n\nClimate activists have been emboldened for their proposed methods.\n\nThe date, Gholchin-Kaine Climate Tax Day, stirs skeptical heat, and Senate green leader Thomas Kaine’s (D-Del.), argued on Friday that the proposed administration should help climate nations under the Paris deal for up to two years in order to speed up a process for more reasoned emissions cuts in January, when previous administrations delayed action.\n\nThe deal, he claimed, would cost more than what we’d pay for the United States since it "s a carbon pricing policy to the marketplace," Kaine added. “The people make up the country will want to embrace an agreement that’s just for them and not between the two."\n\nThe U.S., Britain and France have claimed that they will not stop a Paris climate accord treaty because they do not have enough time to implement market-based carbon emissions reduction policies. Trump tweeted Friday that he would increase taxes on carbon through payments to American power plants, because “our climate is great and great economy” and said the “history” against carbon tax payments would save his presidency.\n\nA White House spokeswoman disputed the claim, saying that the agreement doesn’t change in the following video:\n\n“It’s just a Congress addressing what we need to tell the president that we believe what the climate proposal can do,” she said. “He said it’s a change, so of course it’s a great opportunity for his chief official in the White House to make such a decision. If they need to do so the question is, there is the president of the United States.”\n\nAnd while there may be politics involved, she added, “But that is a part of the process, and we will go into it, and there are options to act.”\n<|endoftext|>']
+Generative perplexity: tensor(nan, device='cuda:0')
+Thu Jul 23 15:54:30 KST 2026
