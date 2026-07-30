@@ -1,0 +1,14 @@
+logs/night-38734/ddpm_cache_steps1000_seed11_batches10.log:[EXIT] 0
+logs/night-38734/ddpm_cache_steps1000_seed1_batches1.log:[EXIT] 0
+logs/night-38734/ddpm_cache_steps1000_seed2_batches1.log:[EXIT] 0
+logs/night-38734/ddpm_cache_steps1000_seed3_batches1.log:[EXIT] 0
+logs/night-38734/ddpm_cache_steps100_seed1_batches1.log:[EXIT] 0
+logs/night-38734/ddpm_cache_steps100_seed2_batches1.log:[EXIT] 0
+logs/night-38734/ddpm_cache_steps100_seed3_batches1.log:[EXIT] 0
+logs/night-38734/ddpm_cache_steps20_seed1_batches1.log:[EXIT] 0
+logs/night-38734/ddpm_cache_steps20_seed2_batches1.log:[EXIT] 0
+logs/night-38734/ddpm_cache_steps20_seed3_batches1.log:[EXIT] 0
+logs/night-38734/ddpm_cache_steps500_seed1_batches1.log:[EXIT] 0
+logs/night-38734/ddpm_cache_steps500_seed2_batches1.log:[EXIT] 0
+logs/night-38734/ddpm_cache_steps500_seed3_batches1.log:[EXIT] 0
+logs/night-38734/ddpm_steps1000_seed1_batches1.log:[EXIT] 0

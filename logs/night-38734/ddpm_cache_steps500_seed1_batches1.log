@@ -1,0 +1,159 @@
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/lightning/fabric/__init__.py:41: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+Optional DiMamba backbone unavailable: No module named 'causal_conv1d'
+[rank: 0] Seed set to 1
+CONFIG
+├── mode
+│   └── sample_eval                                                             
+├── diffusion
+│   └── absorbing_state                                                         
+├── backbone
+│   └── hf_dit                                                                  
+├── parameterization
+│   └── subs                                                                    
+├── time_conditioning
+│   └── False                                                                   
+├── T
+│   └── 0                                                                       
+├── subs_masking
+│   └── False                                                                   
+├── seed
+│   └── 1                                                                       
+├── loader
+│   └── global_batch_size: 512                                                  
+│       eval_global_batch_size: 512                                             
+│       batch_size: 512                                                         
+│       eval_batch_size: 1                                                      
+│       num_workers: 0                                                          
+│       pin_memory: true                                                        
+│                                                                               
+├── sampling
+│   └── predictor: ddpm_cache                                                   
+│       steps: 500                                                              
+│       noise_removal: true                                                     
+│       num_sample_batches: 1                                                   
+│       num_sample_log: 2                                                       
+│       semi_ar: false                                                          
+│       stride_length: 1                                                        
+│       num_strides: 1                                                          
+│                                                                               
+├── training
+│   └── ema: 0.9999                                                             
+│       antithetic_sampling: true                                               
+│       importance_sampling: false                                              
+│       sampling_eps: 0.001                                                     
+│       change_of_variables: false                                              
+│                                                                               
+├── eval
+│   └── checkpoint_path: kuleshov-group/mdlm-owt                                
+│       disable_ema: false                                                      
+│       compute_generative_perplexity: false                                    
+│       perplexity_batch_size: 8                                                
+│       compute_perplexity_on_sanity: false                                     
+│       gen_ppl_eval_model_name_or_path: gpt2-large                             
+│       generate_samples: true                                                  
+│                                                                               
+├── optim
+│   └── weight_decay: 0                                                         
+│       lr: 0.0003                                                              
+│       beta1: 0.9                                                              
+│       beta2: 0.999                                                            
+│       eps: 1.0e-08                                                            
+│                                                                               
+├── trainer
+│   └── _target_: lightning.Trainer                                             
+│       accelerator: cuda                                                       
+│       num_nodes: 1                                                            
+│       devices: 1                                                              
+│       accumulate_grad_batches: 1                                              
+│       gradient_clip_val: 1.0                                                  
+│       precision: bf16                                                         
+│       num_sanity_val_steps: 2                                                 
+│       max_steps: 1000000                                                      
+│       log_every_n_steps: 10                                                   
+│       limit_train_batches: 1.0                                                
+│       limit_val_batches: 1.0                                                  
+│       val_check_interval: 10000                                               
+│                                                                               
+├── wandb
+│   └── project: text-diffusion                                                 
+│       notes: Mulan for text                                                   
+│       group: null                                                             
+│       job_type: null                                                          
+│       name: null                                                              
+│       id: None_1                                                              
+│       tags:                                                                   
+│       - loglinear                                                             
+│       - openwebtext-train                                                     
+│       - openwebtext-valid                                                     
+│       offline: true                                                           
+│                                                                               
+├── checkpointing
+│   └── save_dir: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache_steps50
+│       resume_from_ckpt: true                                                  
+│       resume_ckpt_path: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache
+│                                                                               
+├── callbacks
+│   └── checkpoint_every_n_steps:                                               
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         save_top_k: -1                                                        
+│         save_last: true                                                       
+│         dirpath: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache_steps5
+│         verbose: true                                                         
+│         auto_insert_metric_name: false                                        
+│         every_n_train_steps: 500                                              
+│       checkpoint_monitor:                                                     
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         monitor: val/nll                                                      
+│         mode: min                                                             
+│         save_top_k: 1                                                         
+│         save_last: false                                                      
+│         dirpath: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache_steps5
+│         filename: best                                                        
+│         auto_insert_metric_name: false                                        
+│         verbose: true                                                         
+│       learning_rate_monitor:                                                  
+│         _target_: lightning.pytorch.callbacks.LearningRateMonitor             
+│         logging_interval: step                                                
+│                                                                               
+├── data
+│   └── train: openwebtext-train                                                
+│       valid: openwebtext-valid                                                
+│       tokenizer_name_or_path: gpt2                                            
+│       cache_dir: /share/kuleshov/ssahoo/textdiffusion/data                    
+│       wrap: true                                                              
+│       streaming: false                                                        
+│                                                                               
+├── model
+│   └── name: small                                                             
+│       type: ddit                                                              
+│       hidden_size: 768                                                        
+│       cond_dim: 128                                                           
+│       length: 1024                                                            
+│       n_blocks: 12                                                            
+│       n_heads: 12                                                             
+│       scale_by_sigma: true                                                    
+│       dropout: 0.1                                                            
+│       tie_word_embeddings: false                                              
+│                                                                               
+├── strategy
+│   └── _target_: lightning.pytorch.strategies.DDPStrategy                      
+│       find_unused_parameters: false                                           
+│                                                                               
+├── noise
+│   └── type: loglinear                                                         
+│       sigma_min: 0.0001                                                       
+│       sigma_max: 20                                                           
+│                                                                               
+└── lr_scheduler
+    └── _target_: transformers.get_constant_schedule_with_warmup                
+        num_warmup_steps: 2500                                                  
+                                                                                
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[2026-07-24 18:04:18,990][__main__][INFO] - Generating samples.
+Text samples: ["<|endoftext|> lastly try to update this. He continues, but then did not worry about getting lots of bug fixes.\n\nSomeone comes back, who delves there, about a personal example of his system health. Then: consult a same white paper by 10 servers taking a look, and those balancers watch over. Inspect evidences issue after issue are done, is internet starting to just go on waiting to move on to further issues.\n\nThat’s what is important to clarify because we’ve already started a large project like the XCP for 800 consoles. But, there were actually a few requests to do repository releases. Many build stodas are generally done quite quickly, and if we had the code to receive them, it usually arrived in the show stodas directory of the build-streaming package. In practice, each one is a “master” release, provided that there are quite a few versions of them. You not get many other calls, usually our version work are done.\n\nThere isn’t much user manual to “create” releases, so only list the main ones and by version, but only is when we have them, the software releases are not necessarily the same as combining those, and in reality they are all packages that we put together. Build a fresh release, potentially code that is 100 times more than we want to handle.\n\nWe usually write about our work, create little blogs, or work on the work-in-progress system to stay ‘easy' to the project, or to write on the client and do the port side of our development.\n\nIn our case, after the build releases we publish build using the src-pathd IDE (called git) launched within the “gitjournal” console. These releases actually installed copies of the build and binary versions of src-miled; each release eventually comes into it (out of it in cases), the compiled unity version (which we have yet to put into build) isn’t actually installed before the latest one is. Every file that it changes is actually released, using the development editor. To wait, some files do not have already been changed sometimes for nearly a week at a time (a week to next week) i.e we either assemble updates but always distribute these versions first.\n\nThe changes are forwarded to Mmini (so we can mix with the editor’s version or the one versioned to last). The main thing here is to normally create the devie.repo, or build.busy, repository so that different configurations (in-built versions) happen periodically. Export with the Mmini editor a new/non-existing build and binary versions of the files and it would be nice to let us export this JAR. (cve they recently got a few packages for their previous application by pulling in their existing project and adding any of it to src-miled and then some of them are there, updated with the latest version of the ones).\n\nBut when doing nothing in parallel, changing the monoc is possible. It is dangerous to make something in sync and wait for things to work and then reboot. So, always change that sync. Try not to exclude something by trivial means the code works again by updating to old revision.\n\nCalling that sort of monoc-system (releasing all code upgrade, any issues live, etc) is the primary mode of operation and it can give bugs not only to our timeline but also the editor. It can also mean that we stop changing diffs when they help from the top to publish only and fix fixed software development methodologies all the time. All of this is fixed over time, and looks similar. It allows us, as developers, do not want to use the monoc as a mechanism for making commits and builds that simplify parallelizing code as fixing existing bugs all the time.\n\nAnd after this we often cycle forward (change, merge, re-compile, etc). Our focus is to do the work not in our single sprints but mostly across all projects all time. We usually keep changes available to move on and fix the new good ideas coming often. We should always add extras, post new features, add in fixes, finish various tasks frequently. It’s a smaller job.: helping technical fixes with less time working on them.\n\nThat is not to say that because one problem like something is good enough by itself, it is 100% fixed at a time. But we should always prioritize tools that are necessary for us in most work in the most time, and for work that has been, at sooner or later, postponed, when it’s possible to achieve, i.e. not to do bits or more of something anyway.\n\nOver time, we try to think about things that should work better and that they are important, at least not for long. We may have to decide that this is either painful<|endoftext|>"]
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: The ``compute`` method of metric Perplexity was called before the ``update`` method which may lead to errors, as metric states have not yet been updated.
+  warnings.warn(*args, **kwargs)
+Generative perplexity: tensor(nan, device='cuda:0')
+[RESOURCE] elapsed_s=19.70 max_rss_kb=2215440
+[EXIT] 0

@@ -1,0 +1,159 @@
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/lightning/fabric/__init__.py:41: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+Optional DiMamba backbone unavailable: No module named 'causal_conv1d'
+[rank: 0] Seed set to 2
+CONFIG
+├── mode
+│   └── sample_eval                                                             
+├── diffusion
+│   └── absorbing_state                                                         
+├── backbone
+│   └── hf_dit                                                                  
+├── parameterization
+│   └── subs                                                                    
+├── time_conditioning
+│   └── False                                                                   
+├── T
+│   └── 0                                                                       
+├── subs_masking
+│   └── False                                                                   
+├── seed
+│   └── 2                                                                       
+├── loader
+│   └── global_batch_size: 512                                                  
+│       eval_global_batch_size: 512                                             
+│       batch_size: 512                                                         
+│       eval_batch_size: 1                                                      
+│       num_workers: 0                                                          
+│       pin_memory: true                                                        
+│                                                                               
+├── sampling
+│   └── predictor: ddpm_cache                                                   
+│       steps: 100                                                              
+│       noise_removal: true                                                     
+│       num_sample_batches: 1                                                   
+│       num_sample_log: 2                                                       
+│       semi_ar: false                                                          
+│       stride_length: 1                                                        
+│       num_strides: 1                                                          
+│                                                                               
+├── training
+│   └── ema: 0.9999                                                             
+│       antithetic_sampling: true                                               
+│       importance_sampling: false                                              
+│       sampling_eps: 0.001                                                     
+│       change_of_variables: false                                              
+│                                                                               
+├── eval
+│   └── checkpoint_path: kuleshov-group/mdlm-owt                                
+│       disable_ema: false                                                      
+│       compute_generative_perplexity: false                                    
+│       perplexity_batch_size: 8                                                
+│       compute_perplexity_on_sanity: false                                     
+│       gen_ppl_eval_model_name_or_path: gpt2-large                             
+│       generate_samples: true                                                  
+│                                                                               
+├── optim
+│   └── weight_decay: 0                                                         
+│       lr: 0.0003                                                              
+│       beta1: 0.9                                                              
+│       beta2: 0.999                                                            
+│       eps: 1.0e-08                                                            
+│                                                                               
+├── trainer
+│   └── _target_: lightning.Trainer                                             
+│       accelerator: cuda                                                       
+│       num_nodes: 1                                                            
+│       devices: 1                                                              
+│       accumulate_grad_batches: 1                                              
+│       gradient_clip_val: 1.0                                                  
+│       precision: bf16                                                         
+│       num_sanity_val_steps: 2                                                 
+│       max_steps: 1000000                                                      
+│       log_every_n_steps: 10                                                   
+│       limit_train_batches: 1.0                                                
+│       limit_val_batches: 1.0                                                  
+│       val_check_interval: 10000                                               
+│                                                                               
+├── wandb
+│   └── project: text-diffusion                                                 
+│       notes: Mulan for text                                                   
+│       group: null                                                             
+│       job_type: null                                                          
+│       name: null                                                              
+│       id: None_2                                                              
+│       tags:                                                                   
+│       - loglinear                                                             
+│       - openwebtext-train                                                     
+│       - openwebtext-valid                                                     
+│       offline: true                                                           
+│                                                                               
+├── checkpointing
+│   └── save_dir: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/1306
+│       resume_from_ckpt: true                                                  
+│       resume_ckpt_path: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07
+│                                                                               
+├── callbacks
+│   └── checkpoint_every_n_steps:                                               
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         save_top_k: -1                                                        
+│         save_last: true                                                       
+│         dirpath: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/130
+│         verbose: true                                                         
+│         auto_insert_metric_name: false                                        
+│         every_n_train_steps: 500                                              
+│       checkpoint_monitor:                                                     
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         monitor: val/nll                                                      
+│         mode: min                                                             
+│         save_top_k: 1                                                         
+│         save_last: false                                                      
+│         dirpath: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/130
+│         filename: best                                                        
+│         auto_insert_metric_name: false                                        
+│         verbose: true                                                         
+│       learning_rate_monitor:                                                  
+│         _target_: lightning.pytorch.callbacks.LearningRateMonitor             
+│         logging_interval: step                                                
+│                                                                               
+├── data
+│   └── train: openwebtext-train                                                
+│       valid: openwebtext-valid                                                
+│       tokenizer_name_or_path: gpt2                                            
+│       cache_dir: /share/kuleshov/ssahoo/textdiffusion/data                    
+│       wrap: true                                                              
+│       streaming: false                                                        
+│                                                                               
+├── model
+│   └── name: small                                                             
+│       type: ddit                                                              
+│       hidden_size: 768                                                        
+│       cond_dim: 128                                                           
+│       length: 1024                                                            
+│       n_blocks: 12                                                            
+│       n_heads: 12                                                             
+│       scale_by_sigma: true                                                    
+│       dropout: 0.1                                                            
+│       tie_word_embeddings: false                                              
+│                                                                               
+├── strategy
+│   └── _target_: lightning.pytorch.strategies.DDPStrategy                      
+│       find_unused_parameters: false                                           
+│                                                                               
+├── noise
+│   └── type: loglinear                                                         
+│       sigma_min: 0.0001                                                       
+│       sigma_max: 20                                                           
+│                                                                               
+└── lr_scheduler
+    └── _target_: transformers.get_constant_schedule_with_warmup                
+        num_warmup_steps: 2500                                                  
+                                                                                
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[2026-07-24 13:06:33,459][__main__][INFO] - Generating samples.
+Text samples: ['<|endoftext|> the BBC as well as Mayor\'s office, without hiring people outside their time.\n\nWhat will your politician do? Which of commands do they want? Or else just ask:<|endoftext|>Image caption His listeners are adamant their seer watched Nigel Farage Image caption Local seer works at BBC 6 after governing UKIP\n\nImage caption Pentlife cleaner, Police Station is local\n\nHis response - the way that he filled himself in, says Daniel Lips, didn\'t resemble real footage of a crime.\n\n"If I have a speech which said Mr Farage\'s tenure doesn\'t end in October, then will it be made\n\n take until 2018?" said Andrew Phillips.\n\nOne has admitted raped. But rumours against Mr Walker, since his taking over the BBC, can be been spun by the man, he added.\n\nPresenter Allen says what could have responded properly was that for them in case they do not go home safely.\n\nImage copyright Boyle Image caption Dan Mark never found out what to say in his programme but said he would have had it upfront in case it gets him at a crime\n\n"When I saw the interview when he was clueless, they made a debate on civil war and it\'s his view he has killed most of Syria in history," said Eddie Christensen.\n\nHis documentary programme will also show how impoverishing fees led by failure to pay reals and litm (£89100) lowered by local authorities in England.\n\nPresenter Dan Collins, who said the point of the programme was also the politicians\' laughing: it states, in the typical communication they said was: "Look only for applause during a crisis. Watch how long that lasts."<|endoftext|>Jay McGraw 63, pictured, has helpfully turned himself over alleged heavy in fundraising project after conviction\n\nUpdated\n\nThe reaction of the General Prosecutor Kane leaving Cook Central Court for this summer may be as bitter get Glen Jones.\n\nApparently in the grip of humour, the court\'s son-in-law, Adam Murphy, had asked Ian Connolly for an investigation into his role.\n\n\'s corruption scandal has involved an alleged scheme to divert scarce money out between state and diverted Cook County properties on the sales radar from other governments.\n\nIt turned into almost $500,000 gifts, allotments which are the subject of Obama benefit fundraiser donations, and the 1,500 purchased in 2013, after the mayor\'s insistence more was lost, partly by the supposedly inflated personal allowances.\n\nMcGraw, from Fox 28, was first sentenced in February 2009 for up to seven years\' jail for breach of trust and reinstated to argue his case in 2010.\n\nMr McKraw appeared in court later this year but only returned last year.\n\nCoroner Ian Connolly: \'The Mayor McGraw did not turn the light and let one see the light\'\n\nCharges brought by Kane, appointed by city mayor Trevor Dursley, last year dismissed a traffic officer claiming he gave incorrect traffic lights to Glen Ann Ward.\n\nIn 2015, Mr McGraw said the police responded "victimously" to the findings. The judgement was also dismissed during its appeal hearing.\n\nIColly asked by Judge Paddy Fitzpatrick he would appoint himself for the scheme once it was properly examined by the court.\n\n"As I said my name was suggested. The mayor gave the light-outs but I couldn\'t blame him.\n\n"I am now more concerned. He was communicated through a computer systems officer with the Department of Motor Highway Administration. This serious offence should not have an independent technical board considered.\n\n"I believe we have no grounds for the police to be investigated for malfeasance," he said.\n\nJones was arrested for using red lights while using them in a video game.\n\nPeters\' bail officer Stuart McLachlan pointed to the "pical" reasons for jailing Mr Jones during his sentencing.\n\nHe told the court that given the punishment Mr Ward received, "a plea has to be changed from previously eligible for a four-year sentence."\n\nIColly said in a lawyer that a visit was taken on his account after he asked the original charge to be dismissed.\n\nIColly denied that he was even embarrassed, but he questioned about the timings.\n\nFitzpatrick said the fundraising scheme was in the past, but added that "no element of the scheme had been disclosed".\n\nTopics: courts-trials, community-and-society, crime, educational institutions- australia\n\nFirst posted<|endoftext|>Images of petroleum ministries\n\nKeystansva\n\nWhat\'s that Lady Gaga? In this video, featuring a visage of the Indian Ministry of Petroleum, a young ministry official invites us to a dance den\'s dance- by "Rub Your Lip" Vanish<|endoftext|>Buy Like\n\nNow you know the instruments you want to hear. You also pay enormous attention to what does not exist in Vodiniti, China. Assisting<|endoftext|>']
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: The ``compute`` method of metric Perplexity was called before the ``update`` method which may lead to errors, as metric states have not yet been updated.
+  warnings.warn(*args, **kwargs)
+Generative perplexity: tensor(nan, device='cuda:0')
+TIME elapsed_s=11.43 max_rss_kb=2184036
+exit_code=0

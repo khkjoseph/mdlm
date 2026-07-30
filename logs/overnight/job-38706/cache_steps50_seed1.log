@@ -1,0 +1,159 @@
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/lightning/fabric/__init__.py:41: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+Optional DiMamba backbone unavailable: No module named 'causal_conv1d'
+[rank: 0] Seed set to 1
+CONFIG
+├── mode
+│   └── sample_eval                                                             
+├── diffusion
+│   └── absorbing_state                                                         
+├── backbone
+│   └── hf_dit                                                                  
+├── parameterization
+│   └── subs                                                                    
+├── time_conditioning
+│   └── False                                                                   
+├── T
+│   └── 0                                                                       
+├── subs_masking
+│   └── False                                                                   
+├── seed
+│   └── 1                                                                       
+├── loader
+│   └── global_batch_size: 512                                                  
+│       eval_global_batch_size: 512                                             
+│       batch_size: 512                                                         
+│       eval_batch_size: 1                                                      
+│       num_workers: 0                                                          
+│       pin_memory: true                                                        
+│                                                                               
+├── sampling
+│   └── predictor: ddpm_cache                                                   
+│       steps: 50                                                               
+│       noise_removal: true                                                     
+│       num_sample_batches: 1                                                   
+│       num_sample_log: 2                                                       
+│       semi_ar: false                                                          
+│       stride_length: 1                                                        
+│       num_strides: 1                                                          
+│                                                                               
+├── training
+│   └── ema: 0.9999                                                             
+│       antithetic_sampling: true                                               
+│       importance_sampling: false                                              
+│       sampling_eps: 0.001                                                     
+│       change_of_variables: false                                              
+│                                                                               
+├── eval
+│   └── checkpoint_path: kuleshov-group/mdlm-owt                                
+│       disable_ema: false                                                      
+│       compute_generative_perplexity: false                                    
+│       perplexity_batch_size: 8                                                
+│       compute_perplexity_on_sanity: false                                     
+│       gen_ppl_eval_model_name_or_path: gpt2-large                             
+│       generate_samples: true                                                  
+│                                                                               
+├── optim
+│   └── weight_decay: 0                                                         
+│       lr: 0.0003                                                              
+│       beta1: 0.9                                                              
+│       beta2: 0.999                                                            
+│       eps: 1.0e-08                                                            
+│                                                                               
+├── trainer
+│   └── _target_: lightning.Trainer                                             
+│       accelerator: cuda                                                       
+│       num_nodes: 1                                                            
+│       devices: 1                                                              
+│       accumulate_grad_batches: 1                                              
+│       gradient_clip_val: 1.0                                                  
+│       precision: bf16                                                         
+│       num_sanity_val_steps: 2                                                 
+│       max_steps: 1000000                                                      
+│       log_every_n_steps: 10                                                   
+│       limit_train_batches: 1.0                                                
+│       limit_val_batches: 1.0                                                  
+│       val_check_interval: 10000                                               
+│                                                                               
+├── wandb
+│   └── project: text-diffusion                                                 
+│       notes: Mulan for text                                                   
+│       group: null                                                             
+│       job_type: null                                                          
+│       name: null                                                              
+│       id: None_1                                                              
+│       tags:                                                                   
+│       - loglinear                                                             
+│       - openwebtext-train                                                     
+│       - openwebtext-valid                                                     
+│       offline: true                                                           
+│                                                                               
+├── checkpointing
+│   └── save_dir: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/1305
+│       resume_from_ckpt: true                                                  
+│       resume_ckpt_path: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07
+│                                                                               
+├── callbacks
+│   └── checkpoint_every_n_steps:                                               
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         save_top_k: -1                                                        
+│         save_last: true                                                       
+│         dirpath: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/130
+│         verbose: true                                                         
+│         auto_insert_metric_name: false                                        
+│         every_n_train_steps: 500                                              
+│       checkpoint_monitor:                                                     
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         monitor: val/nll                                                      
+│         mode: min                                                             
+│         save_top_k: 1                                                         
+│         save_last: false                                                      
+│         dirpath: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/130
+│         filename: best                                                        
+│         auto_insert_metric_name: false                                        
+│         verbose: true                                                         
+│       learning_rate_monitor:                                                  
+│         _target_: lightning.pytorch.callbacks.LearningRateMonitor             
+│         logging_interval: step                                                
+│                                                                               
+├── data
+│   └── train: openwebtext-train                                                
+│       valid: openwebtext-valid                                                
+│       tokenizer_name_or_path: gpt2                                            
+│       cache_dir: /share/kuleshov/ssahoo/textdiffusion/data                    
+│       wrap: true                                                              
+│       streaming: false                                                        
+│                                                                               
+├── model
+│   └── name: small                                                             
+│       type: ddit                                                              
+│       hidden_size: 768                                                        
+│       cond_dim: 128                                                           
+│       length: 1024                                                            
+│       n_blocks: 12                                                            
+│       n_heads: 12                                                             
+│       scale_by_sigma: true                                                    
+│       dropout: 0.1                                                            
+│       tie_word_embeddings: false                                              
+│                                                                               
+├── strategy
+│   └── _target_: lightning.pytorch.strategies.DDPStrategy                      
+│       find_unused_parameters: false                                           
+│                                                                               
+├── noise
+│   └── type: loglinear                                                         
+│       sigma_min: 0.0001                                                       
+│       sigma_max: 20                                                           
+│                                                                               
+└── lr_scheduler
+    └── _target_: transformers.get_constant_schedule_with_warmup                
+        num_warmup_steps: 2500                                                  
+                                                                                
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[2026-07-24 13:05:52,391][__main__][INFO] - Generating samples.
+Text samples: ['<|endoftext|> to do. If he got me, I’d just roam in.”\n\n“Sure, the thing happened? And maybe then he trusts him up, has time to apologize and maybe walks away.”\n\n“Anyway. I think he gets the best of me. I assure him one bit a little, and I have all my doubts that in that matter of time, I would have had a line run in the face that could be safe. Somebody’s gouged into him.” Bedgets spreadsheets, standing crookedly in the hole. Megan shakes his head. “It certainly sounded, but that was like we were...eking.”\n\nI could start thinking a little about what the...was happening. Don’t hesitate now, for I find this engraved on my hand. “Looking at him, I have something I want to keep.”\n\n“And this time evil into him? It seems to be me.” Didn’t you go there? “It’s feeling so like him in this day,...” And so he continues. He begins with the bat necks hand shumps, his tan, wavy sloshing aglow that now seems distant. Remember that wrinkled concentration, when -- and only the next side. He chimes to me. “We have basically been--” because I’m not feeling defensive. “You’re just a friend with this guy, a lot. He’s still doing skiing in this hall in Calumet, his friends and all. So he’s always streaking the zoo, stalling his dogs, he’s so deeply felt, you are great friends for me. (And if you play into me, he’s having my kidney stuck out in the woods a lot.) ” And he pauses, but before he — (corrupt) he pulls his chin back, staring curious: his beard formidable, sinning firm in silver and his eyelids round. Only I swallows. I cry.\n\nI take a breath and sigh down. “I think...would that be funny?” He says. “I wouldn’t, but I don’t like it ‘widdle Great Falls’.” He walks amiably before jumping onto the rav next door and driving through the night.\n\nI caught it on the roller coaster. The first time I went over that mountain sometime, I remember an entirely different name of the past week: Mountain Murderer.\n\nThe director and editor of campbook for the world Frank Verrairelli had just finished a fortune trip back to Switzerland. So I looked excited about it.<|endoftext|>College chairman Prof Fraser Levegson was suggested by a "very rapid-fire controversy" as he questioned someone not involved with teaching and applied courses at the University of California at Berkeley.\n\n"We would very much like to agree with the media," said Professor Smith of Mathematics.\n\nProfessor Smith declined to comment on the media backlash, or on any of the screenshots or material.\n\nMonday 23 from The Chronicle-Hall: "Resear Paley Robinson" again questioned on a proposal to train Australia\'s high-schoolers by professor Prof Ian Ighonsson.\n\nRobinson said: "I will emphasize my primary concern of this particular university in community to hopefully spread awareness there... but if it comes back physical it is best to just stop in an offlane and help resolve whatever incident happens to me." [The university is located near La Rakesdale, of Mac Rakesa College and the new California State University.]\n\nHinson involved did not want whether the one involved was "confident" - but suggested that they would not be liable for any further infringement of what the protest could produce.\n\n"I do however try to deal with the authorities through the complaint process and focus them in the right way," Professor Robinson offered.\n\n"I really suspect at this point that creating an appropriate young course which i will move will be by an own suspension. I assume Mr have given command.\n\n"The Beverly Hills College has confirmed that the action taken from the course was insufficient. That was job qualification as it had been finished last week on week since 2015- or six weeks before the incident with MacRakesa took place.\n\n"I have confessed that the specific information Fraser shared with me was erroneous. Limited knowledge, however, was made about him when it was based on inaccurate information and incident. Education Minister Isabella said MacRakesa would cooperate with the Beverly Hills College\'s police force for an independent assessment."\n\nProfessor Smith also offered some reassurance to the controversy: "There have been a student working volunteer in support of that who are important figures at the College of the Bahamas.\n\n"I certainly welcome your development,<|endoftext|>']
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: The ``compute`` method of metric Perplexity was called before the ``update`` method which may lead to errors, as metric states have not yet been updated.
+  warnings.warn(*args, **kwargs)
+Generative perplexity: tensor(nan, device='cuda:0')
+TIME elapsed_s=9.34 max_rss_kb=2183412
+exit_code=0

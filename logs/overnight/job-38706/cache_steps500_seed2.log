@@ -1,0 +1,159 @@
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/lightning/fabric/__init__.py:41: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+Optional DiMamba backbone unavailable: No module named 'causal_conv1d'
+[rank: 0] Seed set to 2
+CONFIG
+├── mode
+│   └── sample_eval                                                             
+├── diffusion
+│   └── absorbing_state                                                         
+├── backbone
+│   └── hf_dit                                                                  
+├── parameterization
+│   └── subs                                                                    
+├── time_conditioning
+│   └── False                                                                   
+├── T
+│   └── 0                                                                       
+├── subs_masking
+│   └── False                                                                   
+├── seed
+│   └── 2                                                                       
+├── loader
+│   └── global_batch_size: 512                                                  
+│       eval_global_batch_size: 512                                             
+│       batch_size: 512                                                         
+│       eval_batch_size: 1                                                      
+│       num_workers: 0                                                          
+│       pin_memory: true                                                        
+│                                                                               
+├── sampling
+│   └── predictor: ddpm_cache                                                   
+│       steps: 500                                                              
+│       noise_removal: true                                                     
+│       num_sample_batches: 1                                                   
+│       num_sample_log: 2                                                       
+│       semi_ar: false                                                          
+│       stride_length: 1                                                        
+│       num_strides: 1                                                          
+│                                                                               
+├── training
+│   └── ema: 0.9999                                                             
+│       antithetic_sampling: true                                               
+│       importance_sampling: false                                              
+│       sampling_eps: 0.001                                                     
+│       change_of_variables: false                                              
+│                                                                               
+├── eval
+│   └── checkpoint_path: kuleshov-group/mdlm-owt                                
+│       disable_ema: false                                                      
+│       compute_generative_perplexity: false                                    
+│       perplexity_batch_size: 8                                                
+│       compute_perplexity_on_sanity: false                                     
+│       gen_ppl_eval_model_name_or_path: gpt2-large                             
+│       generate_samples: true                                                  
+│                                                                               
+├── optim
+│   └── weight_decay: 0                                                         
+│       lr: 0.0003                                                              
+│       beta1: 0.9                                                              
+│       beta2: 0.999                                                            
+│       eps: 1.0e-08                                                            
+│                                                                               
+├── trainer
+│   └── _target_: lightning.Trainer                                             
+│       accelerator: cuda                                                       
+│       num_nodes: 1                                                            
+│       devices: 1                                                              
+│       accumulate_grad_batches: 1                                              
+│       gradient_clip_val: 1.0                                                  
+│       precision: bf16                                                         
+│       num_sanity_val_steps: 2                                                 
+│       max_steps: 1000000                                                      
+│       log_every_n_steps: 10                                                   
+│       limit_train_batches: 1.0                                                
+│       limit_val_batches: 1.0                                                  
+│       val_check_interval: 10000                                               
+│                                                                               
+├── wandb
+│   └── project: text-diffusion                                                 
+│       notes: Mulan for text                                                   
+│       group: null                                                             
+│       job_type: null                                                          
+│       name: null                                                              
+│       id: None_2                                                              
+│       tags:                                                                   
+│       - loglinear                                                             
+│       - openwebtext-train                                                     
+│       - openwebtext-valid                                                     
+│       offline: true                                                           
+│                                                                               
+├── checkpointing
+│   └── save_dir: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/1307
+│       resume_from_ckpt: true                                                  
+│       resume_ckpt_path: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07
+│                                                                               
+├── callbacks
+│   └── checkpoint_every_n_steps:                                               
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         save_top_k: -1                                                        
+│         save_last: true                                                       
+│         dirpath: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/130
+│         verbose: true                                                         
+│         auto_insert_metric_name: false                                        
+│         every_n_train_steps: 500                                              
+│       checkpoint_monitor:                                                     
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         monitor: val/nll                                                      
+│         mode: min                                                             
+│         save_top_k: 1                                                         
+│         save_last: false                                                      
+│         dirpath: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/130
+│         filename: best                                                        
+│         auto_insert_metric_name: false                                        
+│         verbose: true                                                         
+│       learning_rate_monitor:                                                  
+│         _target_: lightning.pytorch.callbacks.LearningRateMonitor             
+│         logging_interval: step                                                
+│                                                                               
+├── data
+│   └── train: openwebtext-train                                                
+│       valid: openwebtext-valid                                                
+│       tokenizer_name_or_path: gpt2                                            
+│       cache_dir: /share/kuleshov/ssahoo/textdiffusion/data                    
+│       wrap: true                                                              
+│       streaming: false                                                        
+│                                                                               
+├── model
+│   └── name: small                                                             
+│       type: ddit                                                              
+│       hidden_size: 768                                                        
+│       cond_dim: 128                                                           
+│       length: 1024                                                            
+│       n_blocks: 12                                                            
+│       n_heads: 12                                                             
+│       scale_by_sigma: true                                                    
+│       dropout: 0.1                                                            
+│       tie_word_embeddings: false                                              
+│                                                                               
+├── strategy
+│   └── _target_: lightning.pytorch.strategies.DDPStrategy                      
+│       find_unused_parameters: false                                           
+│                                                                               
+├── noise
+│   └── type: loglinear                                                         
+│       sigma_min: 0.0001                                                       
+│       sigma_max: 20                                                           
+│                                                                               
+└── lr_scheduler
+    └── _target_: transformers.get_constant_schedule_with_warmup                
+        num_warmup_steps: 2500                                                  
+                                                                                
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[2026-07-24 13:07:51,621][__main__][INFO] - Generating samples.
+Text samples: ['<|endoftext|>F\n\nThe one-off maximum size applied of Britain outside of a lottery\n\nMore than 4,800 erections in one pair of earring\n\nBBC on the balance\n\n"There are the three main retail hubs for the pound," said Mark Wood, the BBC\'s Political Forecaster.\n\n"The two Germany, Switzerland and Austria.\n\n"The evidence from today is definitive put, in the Bank of England main, well below them in the BoE, but hopeful for a few-month drop, which gives us a bit of a good sense of heading."\n\nCurrently, the pound costs 0.85 pence (£0.50) at £1,000 pounds, against a note 1,167 pence in June 2015.\n\nThe drop in sterling value will add about 1 percent to UK retail sales, which will further rise at prices which will hopefully start being printed in April.\n\nBloomberg\n\nAftermath\n\nBy Mark Wood and Brian Flynn, BBC Economics Source: Eurostat\n\nDespite a frank opening in the head of operations at the Bank of England at what was considered the possible risk that the move in sterling might still be big nobody is on his terms.\n\nThe pound notes are just one of five hard currency notes - it\'s associated with them by the bank.\n\nWhy put such a move on why the pound had plummeted below £100 since November\'s rally?\n\nIt was there to a rally in 2007 when 70,000 tonnes, but fell to about 15,000 tonnes -- not being enough people start appreciating them.\n\nThe only reason the pound\'s stronger on the other end is because it is more of in circulation, and better off, the Bank says. The heavy move has inflamed markets, including many Asian countries.\n\n"We\'ve seen a big blip over the summer - and as people get around their holidays, I think the sales are going to be more seasonal and the numbers will go down as much as possible," Dr Wood said.\n\nTertiary Timor\n\n\'s pound move is competitive across the UK\'s different markets, with banks, supermarkets selling London pizza and drinks, and suppliers of frozen fish.\n\nTying with New Zealand, who share the BoE and sterling are competing East of Britain\'s, based largely on the 1,000 pound mark.\n\nThen it\'s a fresh onslaught of sterling trading towards the pound — with the Brexit vote down to June 30 on Monday, 28 May until the referendum at the end of 2017.\n\nSo far the issue without a tie is a bull sell, with the so-called Bank of England running their own prices.<|endoftext|>Image copyright Reuters Image caption Chen Hanhai\'s only crime appears to be \'dry picking\' instead of mulching. An influential employee was prohibited in February 2016\n\nA controversy has caught Hanhai central city\'s mayoral candidate after she said last year she owed money and enter business abroad but only a fee and official ID is being collected.\n\nChina\'s Ministry of Environmental Affairs spokeswoman Yang Zhiminang in an interview said authorities are "enstising its pollution laws, creating necessity for pollution protection," state media reported in an interview.\n\nMs Yang added the spokesman said local tribal leaders had complained and can be banned but said the government was working to fix the more traditional security regulations.\n\n"There are going to be regulations but pollution is going to fall under the law," she said\n\nShe said the ministry was checking to see what caused serious problems.\n\nApplications will now be sealed for two weeks following delays.\n\nNew security, on Thursday, also launched with the first required applications for bribes of $10.1m for using artificial humidifiers (£6.2) in February.\n\nCreation is traditionally a year of work and a deadline.\n\n"All through all corruption is outside local control," a businessman working at the local government regulation centre told the BBC, adding: "China knows there will be no infrastructure for us there, the corruption is in the system with business flowing away from the municipal authorities and corruption falling within the municipal authority".\n\nCompanies are encouraged to hold official qualifications for permits without a passport and back-up checks for equipment.\n\nThe reform judges will include local council officials as part of state public enterprises and railway officials, who are to facilitate expansion in the region\'s growing economy.\n\nPolitical feuds between left, centre- and right-wing parties heated up against those figures before reforms early last year, officials said\n\nImage copyright Twitter Image caption Legal battles were first seen during the newly-elected mayor campaign\n\nDaniel Bishop, who develops legal issues for the Chinese Ministry of Economics, said the only way to investigate their wrongdoing had the cash paid off in China.\n\n"If you got not the correct certificate and you want to investigate you need to pay it up."\n\n"Contaction does not have any place to this kind in China. Its life<|endoftext|>']
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: The ``compute`` method of metric Perplexity was called before the ``update`` method which may lead to errors, as metric states have not yet been updated.
+  warnings.warn(*args, **kwargs)
+Generative perplexity: tensor(nan, device='cuda:0')
+TIME elapsed_s=17.57 max_rss_kb=2186960
+exit_code=0

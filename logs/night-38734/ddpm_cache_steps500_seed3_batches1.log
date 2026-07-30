@@ -1,0 +1,159 @@
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/lightning/fabric/__init__.py:41: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+Optional DiMamba backbone unavailable: No module named 'causal_conv1d'
+[rank: 0] Seed set to 3
+CONFIG
+├── mode
+│   └── sample_eval                                                             
+├── diffusion
+│   └── absorbing_state                                                         
+├── backbone
+│   └── hf_dit                                                                  
+├── parameterization
+│   └── subs                                                                    
+├── time_conditioning
+│   └── False                                                                   
+├── T
+│   └── 0                                                                       
+├── subs_masking
+│   └── False                                                                   
+├── seed
+│   └── 3                                                                       
+├── loader
+│   └── global_batch_size: 512                                                  
+│       eval_global_batch_size: 512                                             
+│       batch_size: 512                                                         
+│       eval_batch_size: 1                                                      
+│       num_workers: 0                                                          
+│       pin_memory: true                                                        
+│                                                                               
+├── sampling
+│   └── predictor: ddpm_cache                                                   
+│       steps: 500                                                              
+│       noise_removal: true                                                     
+│       num_sample_batches: 1                                                   
+│       num_sample_log: 2                                                       
+│       semi_ar: false                                                          
+│       stride_length: 1                                                        
+│       num_strides: 1                                                          
+│                                                                               
+├── training
+│   └── ema: 0.9999                                                             
+│       antithetic_sampling: true                                               
+│       importance_sampling: false                                              
+│       sampling_eps: 0.001                                                     
+│       change_of_variables: false                                              
+│                                                                               
+├── eval
+│   └── checkpoint_path: kuleshov-group/mdlm-owt                                
+│       disable_ema: false                                                      
+│       compute_generative_perplexity: false                                    
+│       perplexity_batch_size: 8                                                
+│       compute_perplexity_on_sanity: false                                     
+│       gen_ppl_eval_model_name_or_path: gpt2-large                             
+│       generate_samples: true                                                  
+│                                                                               
+├── optim
+│   └── weight_decay: 0                                                         
+│       lr: 0.0003                                                              
+│       beta1: 0.9                                                              
+│       beta2: 0.999                                                            
+│       eps: 1.0e-08                                                            
+│                                                                               
+├── trainer
+│   └── _target_: lightning.Trainer                                             
+│       accelerator: cuda                                                       
+│       num_nodes: 1                                                            
+│       devices: 1                                                              
+│       accumulate_grad_batches: 1                                              
+│       gradient_clip_val: 1.0                                                  
+│       precision: bf16                                                         
+│       num_sanity_val_steps: 2                                                 
+│       max_steps: 1000000                                                      
+│       log_every_n_steps: 10                                                   
+│       limit_train_batches: 1.0                                                
+│       limit_val_batches: 1.0                                                  
+│       val_check_interval: 10000                                               
+│                                                                               
+├── wandb
+│   └── project: text-diffusion                                                 
+│       notes: Mulan for text                                                   
+│       group: null                                                             
+│       job_type: null                                                          
+│       name: null                                                              
+│       id: None_3                                                              
+│       tags:                                                                   
+│       - loglinear                                                             
+│       - openwebtext-train                                                     
+│       - openwebtext-valid                                                     
+│       offline: true                                                           
+│                                                                               
+├── checkpointing
+│   └── save_dir: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache_steps50
+│       resume_from_ckpt: true                                                  
+│       resume_ckpt_path: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache
+│                                                                               
+├── callbacks
+│   └── checkpoint_every_n_steps:                                               
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         save_top_k: -1                                                        
+│         save_last: true                                                       
+│         dirpath: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache_steps5
+│         verbose: true                                                         
+│         auto_insert_metric_name: false                                        
+│         every_n_train_steps: 500                                              
+│       checkpoint_monitor:                                                     
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         monitor: val/nll                                                      
+│         mode: min                                                             
+│         save_top_k: 1                                                         
+│         save_last: false                                                      
+│         dirpath: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache_steps5
+│         filename: best                                                        
+│         auto_insert_metric_name: false                                        
+│         verbose: true                                                         
+│       learning_rate_monitor:                                                  
+│         _target_: lightning.pytorch.callbacks.LearningRateMonitor             
+│         logging_interval: step                                                
+│                                                                               
+├── data
+│   └── train: openwebtext-train                                                
+│       valid: openwebtext-valid                                                
+│       tokenizer_name_or_path: gpt2                                            
+│       cache_dir: /share/kuleshov/ssahoo/textdiffusion/data                    
+│       wrap: true                                                              
+│       streaming: false                                                        
+│                                                                               
+├── model
+│   └── name: small                                                             
+│       type: ddit                                                              
+│       hidden_size: 768                                                        
+│       cond_dim: 128                                                           
+│       length: 1024                                                            
+│       n_blocks: 12                                                            
+│       n_heads: 12                                                             
+│       scale_by_sigma: true                                                    
+│       dropout: 0.1                                                            
+│       tie_word_embeddings: false                                              
+│                                                                               
+├── strategy
+│   └── _target_: lightning.pytorch.strategies.DDPStrategy                      
+│       find_unused_parameters: false                                           
+│                                                                               
+├── noise
+│   └── type: loglinear                                                         
+│       sigma_min: 0.0001                                                       
+│       sigma_max: 20                                                           
+│                                                                               
+└── lr_scheduler
+    └── _target_: transformers.get_constant_schedule_with_warmup                
+        num_warmup_steps: 2500                                                  
+                                                                                
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[2026-07-24 18:04:57,673][__main__][INFO] - Generating samples.
+Text samples: ['<|endoftext|> people, but then he’s surrounded by the President. He understands,”\n\n“Miller left on 1600 Pennsylvania Avenue wall after laughter coach received a question by Fox News Radio’s Mick Kilmer. Miller’s story documents reveal Mr. Trump responded sweetly to a tweet for [candidate] Trump.”\n\n“Yeah, for another 10 million, and he’s got a pocket change on Twitter, it’s as much as he did in power for us to have a better life and rebuild Puerto Rico,” Miller replied.\n\n“So @realDonaldTrump retweeted many lovely people,” he added. “But they don’t see it like this way because either their don’’t know enough to lead America, or they can’t let places like Puerto Rico suffer this. And I will never forget, the voters of Wisconsin fought a great fight. And the President lost — not a word for the imagery of Irma. And Puerto Rico lost a big fight.”\n\nMiller did wait a few seconds after he landed on the island’s coast, and followed up with another tweet to spot that a 16-inch flag was by “Pu Rico” and read “you were talking to thousands of people who recently opened letters to a Herald reporter of Congress.”\n\nWhen he said “I tweeted you that tweet this morning as the President told you. Well, listen how I wonder? The president knows! That’s my top reason.\n\nBut, he went on, “what’s up with them now? This isn’t an exclusive thing as I mentioned last year — 10 percent of people that sit in Congress and they go to work in poverty — they frankly cannot make it.” Came to appeal to people — remarking to the spirits of Piñol.\n\n“They know, they’re the ones who,” he said. “They met, actually, a year before that. People forget the ones who got hit by Katrina, they’re a big city, they’re our neighbors. But we have to resolve these issues now, through great things like the insurance bills or the space program, but the thing that makes Puerto Rico spirit apart from us is for normal people to be picking up mail, their kids, their parents on their boats and at their own job. We won’t be frozen-in-time in space.”\n\nAnd yet going from “8 million people to 60 million people” and being “hurricane #10 million people” still seems parrot jumbo fare.\n\n“We haven’t had the luxury of elevating this, rebuild, up ground and keep it down to a way we can continue to replace, but that offers additional protection, more rescue, that doesn’t keep people out,” he said.\n\nAP:<|endoftext|>They may be very right, but it also makes them close to realizing that within 20 years things are fast and about to run out\n\nThere is an important reason there. I’m not sure if I hear it from the ears sometimes of climate scientists, but closer to the seriousness of what’s happening across from our mother Earth its impact has been far from subtle. Powerful greed driven many on an unprecedented debt to the community, and radically popular laws and policies have led to decades of dark nights of relative catastrophe for millions of people in the hemisphere.\n\nThere’s little doubt that the flyall that came up on May 7 will rise in a safe place carrying on and hoping a few people stay coming, because the elections that took place, and the lawsuits may tie into it, signal a new, unexamined situation for America.\n\nWhy do I ask?\n\nLike the global warming, it is the USA in the process of itering to a people who allow themselves to be scared to death, for once showing a willingness to lose faith in shiny new technologies, either because they spark another nuclear war. There may be more immigrant marches from across Central and Eastern y’cainco because a few who came here wanted to reject immigration; there are more people in America who question their unity in light of another nuclear war or violence, by the words of the armed movement and its occasional slams of exceptionalism. If nothing else, the military is on the horizon.\n\nIt is not a feeling, however, the threat in the growing peace; a slight self-declared separation from the American tribalism that is frightening; much like the American citizenry showed to the world to them. There is something wrong with the globalized world.\n\nIt wants the world to want to work for it.\n\nAnd the path along the line has been taken to try and restore, something of depth: a way for<|endoftext|>']
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: The ``compute`` method of metric Perplexity was called before the ``update`` method which may lead to errors, as metric states have not yet been updated.
+  warnings.warn(*args, **kwargs)
+Generative perplexity: tensor(nan, device='cuda:0')
+[RESOURCE] elapsed_s=19.63 max_rss_kb=2209836
+[EXIT] 0

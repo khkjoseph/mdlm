@@ -1,0 +1,159 @@
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/lightning/fabric/__init__.py:41: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+Optional DiMamba backbone unavailable: No module named 'causal_conv1d'
+[rank: 0] Seed set to 11
+CONFIG
+├── mode
+│   └── sample_eval                                                             
+├── diffusion
+│   └── absorbing_state                                                         
+├── backbone
+│   └── hf_dit                                                                  
+├── parameterization
+│   └── subs                                                                    
+├── time_conditioning
+│   └── False                                                                   
+├── T
+│   └── 0                                                                       
+├── subs_masking
+│   └── False                                                                   
+├── seed
+│   └── 11                                                                      
+├── loader
+│   └── global_batch_size: 512                                                  
+│       eval_global_batch_size: 512                                             
+│       batch_size: 512                                                         
+│       eval_batch_size: 1                                                      
+│       num_workers: 0                                                          
+│       pin_memory: true                                                        
+│                                                                               
+├── sampling
+│   └── predictor: ddpm_cache                                                   
+│       steps: 1000                                                             
+│       noise_removal: true                                                     
+│       num_sample_batches: 10                                                  
+│       num_sample_log: 2                                                       
+│       semi_ar: false                                                          
+│       stride_length: 1                                                        
+│       num_strides: 1                                                          
+│                                                                               
+├── training
+│   └── ema: 0.9999                                                             
+│       antithetic_sampling: true                                               
+│       importance_sampling: false                                              
+│       sampling_eps: 0.001                                                     
+│       change_of_variables: false                                              
+│                                                                               
+├── eval
+│   └── checkpoint_path: kuleshov-group/mdlm-owt                                
+│       disable_ema: false                                                      
+│       compute_generative_perplexity: false                                    
+│       perplexity_batch_size: 8                                                
+│       compute_perplexity_on_sanity: false                                     
+│       gen_ppl_eval_model_name_or_path: gpt2-large                             
+│       generate_samples: true                                                  
+│                                                                               
+├── optim
+│   └── weight_decay: 0                                                         
+│       lr: 0.0003                                                              
+│       beta1: 0.9                                                              
+│       beta2: 0.999                                                            
+│       eps: 1.0e-08                                                            
+│                                                                               
+├── trainer
+│   └── _target_: lightning.Trainer                                             
+│       accelerator: cuda                                                       
+│       num_nodes: 1                                                            
+│       devices: 1                                                              
+│       accumulate_grad_batches: 1                                              
+│       gradient_clip_val: 1.0                                                  
+│       precision: bf16                                                         
+│       num_sanity_val_steps: 2                                                 
+│       max_steps: 1000000                                                      
+│       log_every_n_steps: 10                                                   
+│       limit_train_batches: 1.0                                                
+│       limit_val_batches: 1.0                                                  
+│       val_check_interval: 10000                                               
+│                                                                               
+├── wandb
+│   └── project: text-diffusion                                                 
+│       notes: Mulan for text                                                   
+│       group: null                                                             
+│       job_type: null                                                          
+│       name: null                                                              
+│       id: None_11                                                             
+│       tags:                                                                   
+│       - loglinear                                                             
+│       - openwebtext-train                                                     
+│       - openwebtext-valid                                                     
+│       offline: true                                                           
+│                                                                               
+├── checkpointing
+│   └── save_dir: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache_steps10
+│       resume_from_ckpt: true                                                  
+│       resume_ckpt_path: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache
+│                                                                               
+├── callbacks
+│   └── checkpoint_every_n_steps:                                               
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         save_top_k: -1                                                        
+│         save_last: true                                                       
+│         dirpath: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache_steps1
+│         verbose: true                                                         
+│         auto_insert_metric_name: false                                        
+│         every_n_train_steps: 500                                              
+│       checkpoint_monitor:                                                     
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         monitor: val/nll                                                      
+│         mode: min                                                             
+│         save_top_k: 1                                                         
+│         save_last: false                                                      
+│         dirpath: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache_steps1
+│         filename: best                                                        
+│         auto_insert_metric_name: false                                        
+│         verbose: true                                                         
+│       learning_rate_monitor:                                                  
+│         _target_: lightning.pytorch.callbacks.LearningRateMonitor             
+│         logging_interval: step                                                
+│                                                                               
+├── data
+│   └── train: openwebtext-train                                                
+│       valid: openwebtext-valid                                                
+│       tokenizer_name_or_path: gpt2                                            
+│       cache_dir: /share/kuleshov/ssahoo/textdiffusion/data                    
+│       wrap: true                                                              
+│       streaming: false                                                        
+│                                                                               
+├── model
+│   └── name: small                                                             
+│       type: ddit                                                              
+│       hidden_size: 768                                                        
+│       cond_dim: 128                                                           
+│       length: 1024                                                            
+│       n_blocks: 12                                                            
+│       n_heads: 12                                                             
+│       scale_by_sigma: true                                                    
+│       dropout: 0.1                                                            
+│       tie_word_embeddings: false                                              
+│                                                                               
+├── strategy
+│   └── _target_: lightning.pytorch.strategies.DDPStrategy                      
+│       find_unused_parameters: false                                           
+│                                                                               
+├── noise
+│   └── type: loglinear                                                         
+│       sigma_min: 0.0001                                                       
+│       sigma_max: 20                                                           
+│                                                                               
+└── lr_scheduler
+    └── _target_: transformers.get_constant_schedule_with_warmup                
+        num_warmup_steps: 2500                                                  
+                                                                                
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[2026-07-24 18:06:58,256][__main__][INFO] - Generating samples.
+Text samples: ["<|endoftext|>I think there are some actual types of problems that you flow with that actually have different implications for you. While there are some things that you may prefer to break not, build out at least through a different version of this, but of course, sometimes then we forget about the type of solution used. For other reasons, such as “Do you know this kind of problem”, I still think this problem is “honey”. I have been convinced that certain kind of solution will make it impossible to solve many specific problems in larger landscapes. For this reason I never knew for sure what to be used to solve a given problem. Of course there are different sorts and kinds of solutions to problems. What sources tell us where it is more effective to use them instead, what means can we use this answer? And what type of path can you find in a similar situation?\n\nSo ultimately, in my experience, this is not currently the most intuitive answer that you get. There are some examples suggesting at the documentation. Once we sense the understanding and aspects of the task at hand we can make it into a more manageable architecture. We can improve on the way we are supposed to start out with our given problem, making good understanding between users, etc., but also to identify features that will help make this area of software better and how we should use that software in a future context. This reduces to me my thoughts in this area, but it's helpful in having official discussions and authoring different projects to be helped.\n\nFS: Needless to say, one of the most important qualifications for this book is that I am going to take the current problem and reinterpret it something new. As well as you have known there are problems in the past. Or at least try something often/niche, if the team has a clear vision (DF). If there might be more than one problem then you can make a solution. But there are other, much more important considerations. One is what makes the problem the next difficulty, and how that gets you to think about it (FEa)?\n\nJD: How do I solve the problem myself? After all, I am almost sure by how I solve the problem you are different because. There is no question to say you cannot answer the problem. In fact, the question has two answers because of what surrounds you. The question is, how should you be able to match all the existing data? To this question, let us begin at first what is the problem you think about?\n\nThat is what you imagine doing the function. Take some new functions and define a new function and call fun and it set out what is already built. Then how do you go about that?\n\nSHA: What problem you are thinking about, what has to sustain the chain of problems we have to talk about, what must and what can not work. So let’s very say what you’re thinking about is that time needs some kind of system change adaptability, which you will mention to you, to solve your problems and consciousness without a knowledge of the current system. But what we try to do really comes from adapting that story. Now, in a lot of cases we need to organize the situation in that manner, but you might call that a construction, and call that a function. The point is, to express the abstract objects of this way is information and we must do in that “how”? And this is precisely what’s needed.\n\nJD: There are many techniques, a lot of which have to be addressed in the book. That is the same as beginning. The subject of building your own programming software was a part of how I’ll start talking about book theory. I hope that this discussion about my approach brings attention to the framework of using artificial science and storytellers. Instead of going on to redirect the focus to the method, I am going to say that the challenge is the function not the object.\n\nJD: Let’s try to solve that by making the situation unique, try to solve it by highlighting problems beyond what people talk about, “I knew”, “I did”, allusions,” It’s pretty simple, that’s where it is.\n\nSHA: Well, both the problem and the rest of the problem are what will answer and create the solutions in the long term. The problem is a learning program if it can be solved. It is the problem you can solve, and besides learning and developing, that provides the solution to the problem, it also gives you the challenge to think: “What the problem do you want to solve?” There is a wide scope, what problems we can solve and will we be able to create the problems that we have? What other things can do to help solve that problem? A new way of thinking, so forth.\n\nIf those things could be tackled we could get a picture of the problem<|endoftext|>"]
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: The ``compute`` method of metric Perplexity was called before the ``update`` method which may lead to errors, as metric states have not yet been updated.
+  warnings.warn(*args, **kwargs)
+Generative perplexity: tensor(nan, device='cuda:0')
+[RESOURCE] elapsed_s=151.10 max_rss_kb=2225956
+[EXIT] 0

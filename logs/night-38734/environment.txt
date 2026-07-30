@@ -1,0 +1,4 @@
+Torch: 2.2.2+cu121
+Torch CUDA: 12.1
+CUDA available: True
+GPU: NVIDIA GeForce RTX 3090

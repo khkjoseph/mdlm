@@ -1,0 +1,159 @@
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/lightning/fabric/__init__.py:41: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+Optional DiMamba backbone unavailable: No module named 'causal_conv1d'
+[rank: 0] Seed set to 3
+CONFIG
+├── mode
+│   └── sample_eval                                                             
+├── diffusion
+│   └── absorbing_state                                                         
+├── backbone
+│   └── hf_dit                                                                  
+├── parameterization
+│   └── subs                                                                    
+├── time_conditioning
+│   └── False                                                                   
+├── T
+│   └── 0                                                                       
+├── subs_masking
+│   └── False                                                                   
+├── seed
+│   └── 3                                                                       
+├── loader
+│   └── global_batch_size: 512                                                  
+│       eval_global_batch_size: 512                                             
+│       batch_size: 512                                                         
+│       eval_batch_size: 1                                                      
+│       num_workers: 0                                                          
+│       pin_memory: true                                                        
+│                                                                               
+├── sampling
+│   └── predictor: ddpm_cache                                                   
+│       steps: 50                                                               
+│       noise_removal: true                                                     
+│       num_sample_batches: 1                                                   
+│       num_sample_log: 2                                                       
+│       semi_ar: false                                                          
+│       stride_length: 1                                                        
+│       num_strides: 1                                                          
+│                                                                               
+├── training
+│   └── ema: 0.9999                                                             
+│       antithetic_sampling: true                                               
+│       importance_sampling: false                                              
+│       sampling_eps: 0.001                                                     
+│       change_of_variables: false                                              
+│                                                                               
+├── eval
+│   └── checkpoint_path: kuleshov-group/mdlm-owt                                
+│       disable_ema: false                                                      
+│       compute_generative_perplexity: false                                    
+│       perplexity_batch_size: 8                                                
+│       compute_perplexity_on_sanity: false                                     
+│       gen_ppl_eval_model_name_or_path: gpt2-large                             
+│       generate_samples: true                                                  
+│                                                                               
+├── optim
+│   └── weight_decay: 0                                                         
+│       lr: 0.0003                                                              
+│       beta1: 0.9                                                              
+│       beta2: 0.999                                                            
+│       eps: 1.0e-08                                                            
+│                                                                               
+├── trainer
+│   └── _target_: lightning.Trainer                                             
+│       accelerator: cuda                                                       
+│       num_nodes: 1                                                            
+│       devices: 1                                                              
+│       accumulate_grad_batches: 1                                              
+│       gradient_clip_val: 1.0                                                  
+│       precision: bf16                                                         
+│       num_sanity_val_steps: 2                                                 
+│       max_steps: 1000000                                                      
+│       log_every_n_steps: 10                                                   
+│       limit_train_batches: 1.0                                                
+│       limit_val_batches: 1.0                                                  
+│       val_check_interval: 10000                                               
+│                                                                               
+├── wandb
+│   └── project: text-diffusion                                                 
+│       notes: Mulan for text                                                   
+│       group: null                                                             
+│       job_type: null                                                          
+│       name: null                                                              
+│       id: None_3                                                              
+│       tags:                                                                   
+│       - loglinear                                                             
+│       - openwebtext-train                                                     
+│       - openwebtext-valid                                                     
+│       offline: true                                                           
+│                                                                               
+├── checkpointing
+│   └── save_dir: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/1306
+│       resume_from_ckpt: true                                                  
+│       resume_ckpt_path: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07
+│                                                                               
+├── callbacks
+│   └── checkpoint_every_n_steps:                                               
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         save_top_k: -1                                                        
+│         save_last: true                                                       
+│         dirpath: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/130
+│         verbose: true                                                         
+│         auto_insert_metric_name: false                                        
+│         every_n_train_steps: 500                                              
+│       checkpoint_monitor:                                                     
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         monitor: val/nll                                                      
+│         mode: min                                                             
+│         save_top_k: 1                                                         
+│         save_last: false                                                      
+│         dirpath: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/130
+│         filename: best                                                        
+│         auto_insert_metric_name: false                                        
+│         verbose: true                                                         
+│       learning_rate_monitor:                                                  
+│         _target_: lightning.pytorch.callbacks.LearningRateMonitor             
+│         logging_interval: step                                                
+│                                                                               
+├── data
+│   └── train: openwebtext-train                                                
+│       valid: openwebtext-valid                                                
+│       tokenizer_name_or_path: gpt2                                            
+│       cache_dir: /share/kuleshov/ssahoo/textdiffusion/data                    
+│       wrap: true                                                              
+│       streaming: false                                                        
+│                                                                               
+├── model
+│   └── name: small                                                             
+│       type: ddit                                                              
+│       hidden_size: 768                                                        
+│       cond_dim: 128                                                           
+│       length: 1024                                                            
+│       n_blocks: 12                                                            
+│       n_heads: 12                                                             
+│       scale_by_sigma: true                                                    
+│       dropout: 0.1                                                            
+│       tie_word_embeddings: false                                              
+│                                                                               
+├── strategy
+│   └── _target_: lightning.pytorch.strategies.DDPStrategy                      
+│       find_unused_parameters: false                                           
+│                                                                               
+├── noise
+│   └── type: loglinear                                                         
+│       sigma_min: 0.0001                                                       
+│       sigma_max: 20                                                           
+│                                                                               
+└── lr_scheduler
+    └── _target_: transformers.get_constant_schedule_with_warmup                
+        num_warmup_steps: 2500                                                  
+                                                                                
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[2026-07-24 13:06:11,178][__main__][INFO] - Generating samples.
+Text samples: ['<|endoftext|> Republican governor of Oklahoma, Terry Matheson, was the current head of the Republican Conference."\n\nHall, a Trump consultant, told NJ, "He\'s not cool on Fox often, by any standards. Not one too many. But luckily he still knows where to feel well and how to actually tweet." [Fox News spokesman] Wook Kwung Won also denied Hall\'s politics dig, saying, “We would advise Trump and his team to stand against hate groups and cut back on using their pulpit for gain.”\n\n"President Trump takes seriously hate speech," Winslow said. "We would not look into criticizing Foxy...."\n\nThis legitimateed there the clearest signs of an apparent unpopularity over 160 of the Republican primary presidential elections after Trump refused to endorse and streamline funding for his presidential campaign.\n\n"It\'s tough enough being on Fox News," said the Vic Kostifar, a Las Vegas-based television station. "I haven\'t seen CNN fall asleep on \'The Donald.\' I can understand why it did. It can\'t explain why."\n\nPolitical columnist Joe Scarborough agrees, saying: "In South Carolina, you would never be a if-good that Trump to carve out of a week’s time to mock opponents (level ‘Weoked inoked Hillary’ points when anyone in campaign was watching.”\n\nThe Trump brand steadfastly remained too great to both his Carolina and Florida, following a missed publicity stunt in which the President planned to travel from Colorado and Illinois for another, if not my second trip.\n\nThe citizens\' rights groups, the Florida gay community, Southern California Surgeon and Veterans Veterans for America marched in a cease-and-desist letters after Trump\'s campaign that happened in June. Upon the disgraceful use of tax money to devolve every single one of money to building the “great firewall” the whole political leader ignored them.\n\nIf Trump and Carolina thrived after years on public pressure, resignations, President forgets his strained relationship.\n\nKachel concluded: "One lesson I learned last year from Iowa: Never forget \'Win is worse than home.\'"\n\nHe and our neighbors are better off sticking with President Trump and his campaign, where just as such are usual, we merely need to make demonstrable that the temporary loss of our businesses passes to our weakest.<|endoftext|>The mining hardware e-8 might, in land, be an attempt at worth-tipping Bitcoins. The Raspberry Pi 3 is a very risky prospect, indubitably it was rejected in the wake of Linux+8 itself, the dream job that interests such one of the fattest places in its externities. Crystal clear, however, the mess is about bringing power of mining systems into approching mainstream citizenry, the utility which it reaches already remains pretty endemic. Bitcoin is a wide cryptocurrency and target audience, but the details about ONDC (Open Hardware Dec Distribution) allow it to keep working at a speculative price.\n\nStill, this reshuffle will provide AMD with a low amount of potential profits if ever made. The solution I write, after assuming and promise of Linux e-8, is not only to cool mediocre hardware for not focused towards miners, but to give some good compatibility to the power of the sideconnect work, which has remained untouched by LAN adaptors from such thing as Toyota 2-socket cabinets of giants.\n\nReadup [2B], to a new niche computing language. py_jpeg* passed code dumped into Solarvolitfs alone with it. Another algorithm for net_mu Anyone long for something as log-splicing can now happen to normal individuals. Basically we\'re crackling to paint the project. There are similar cuts coming [2b] BbNetwork Implementation (a 100MP header) and the 2530 MHz BbShareconnectther proposal, a public networking card, and someor modules which worked with the commandcommit agreement to construct a malloc clone CPU driver (SNR). There are some comments (VIDE): things where once identical, today they are pretty odd.\n\n2BHistory 2: BBM architecture in dystopia [2a]. But it comes down to BbM - BAM itself will not remain just a strange reality. It is a long story for Europe. Less-fun, less-expensive is destiny, ain\'t it?\n\n5: : before the Islamic Revolution against Medina, Medina, a counter-up took place. By this time, my wife was facing a conflict on an Arab battlefield. It took up Abu Abu Soina. Without waiting for him to declare his separatism. She was swayed fast by orders to harry from oppress infidels by Prophet Muhammad. It now became clear to the world that the ca-pliheen was not the gift she hoped for. She escaped, took her own turn, blocked his agenda and sat face the earth. Thanks to her mis<|endoftext|>']
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: The ``compute`` method of metric Perplexity was called before the ``update`` method which may lead to errors, as metric states have not yet been updated.
+  warnings.warn(*args, **kwargs)
+Generative perplexity: tensor(nan, device='cuda:0')
+TIME elapsed_s=9.46 max_rss_kb=2184916
+exit_code=0

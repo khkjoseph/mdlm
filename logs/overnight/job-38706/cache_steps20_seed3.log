@@ -1,0 +1,159 @@
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/lightning/fabric/__init__.py:41: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+Optional DiMamba backbone unavailable: No module named 'causal_conv1d'
+[rank: 0] Seed set to 3
+CONFIG
+├── mode
+│   └── sample_eval                                                             
+├── diffusion
+│   └── absorbing_state                                                         
+├── backbone
+│   └── hf_dit                                                                  
+├── parameterization
+│   └── subs                                                                    
+├── time_conditioning
+│   └── False                                                                   
+├── T
+│   └── 0                                                                       
+├── subs_masking
+│   └── False                                                                   
+├── seed
+│   └── 3                                                                       
+├── loader
+│   └── global_batch_size: 512                                                  
+│       eval_global_batch_size: 512                                             
+│       batch_size: 512                                                         
+│       eval_batch_size: 1                                                      
+│       num_workers: 0                                                          
+│       pin_memory: true                                                        
+│                                                                               
+├── sampling
+│   └── predictor: ddpm_cache                                                   
+│       steps: 20                                                               
+│       noise_removal: true                                                     
+│       num_sample_batches: 1                                                   
+│       num_sample_log: 2                                                       
+│       semi_ar: false                                                          
+│       stride_length: 1                                                        
+│       num_strides: 1                                                          
+│                                                                               
+├── training
+│   └── ema: 0.9999                                                             
+│       antithetic_sampling: true                                               
+│       importance_sampling: false                                              
+│       sampling_eps: 0.001                                                     
+│       change_of_variables: false                                              
+│                                                                               
+├── eval
+│   └── checkpoint_path: kuleshov-group/mdlm-owt                                
+│       disable_ema: false                                                      
+│       compute_generative_perplexity: false                                    
+│       perplexity_batch_size: 8                                                
+│       compute_perplexity_on_sanity: false                                     
+│       gen_ppl_eval_model_name_or_path: gpt2-large                             
+│       generate_samples: true                                                  
+│                                                                               
+├── optim
+│   └── weight_decay: 0                                                         
+│       lr: 0.0003                                                              
+│       beta1: 0.9                                                              
+│       beta2: 0.999                                                            
+│       eps: 1.0e-08                                                            
+│                                                                               
+├── trainer
+│   └── _target_: lightning.Trainer                                             
+│       accelerator: cuda                                                       
+│       num_nodes: 1                                                            
+│       devices: 1                                                              
+│       accumulate_grad_batches: 1                                              
+│       gradient_clip_val: 1.0                                                  
+│       precision: bf16                                                         
+│       num_sanity_val_steps: 2                                                 
+│       max_steps: 1000000                                                      
+│       log_every_n_steps: 10                                                   
+│       limit_train_batches: 1.0                                                
+│       limit_val_batches: 1.0                                                  
+│       val_check_interval: 10000                                               
+│                                                                               
+├── wandb
+│   └── project: text-diffusion                                                 
+│       notes: Mulan for text                                                   
+│       group: null                                                             
+│       job_type: null                                                          
+│       name: null                                                              
+│       id: None_3                                                              
+│       tags:                                                                   
+│       - loglinear                                                             
+│       - openwebtext-train                                                     
+│       - openwebtext-valid                                                     
+│       offline: true                                                           
+│                                                                               
+├── checkpointing
+│   └── save_dir: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/1305
+│       resume_from_ckpt: true                                                  
+│       resume_ckpt_path: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07
+│                                                                               
+├── callbacks
+│   └── checkpoint_every_n_steps:                                               
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         save_top_k: -1                                                        
+│         save_last: true                                                       
+│         dirpath: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/130
+│         verbose: true                                                         
+│         auto_insert_metric_name: false                                        
+│         every_n_train_steps: 500                                              
+│       checkpoint_monitor:                                                     
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         monitor: val/nll                                                      
+│         mode: min                                                             
+│         save_top_k: 1                                                         
+│         save_last: false                                                      
+│         dirpath: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/130
+│         filename: best                                                        
+│         auto_insert_metric_name: false                                        
+│         verbose: true                                                         
+│       learning_rate_monitor:                                                  
+│         _target_: lightning.pytorch.callbacks.LearningRateMonitor             
+│         logging_interval: step                                                
+│                                                                               
+├── data
+│   └── train: openwebtext-train                                                
+│       valid: openwebtext-valid                                                
+│       tokenizer_name_or_path: gpt2                                            
+│       cache_dir: /share/kuleshov/ssahoo/textdiffusion/data                    
+│       wrap: true                                                              
+│       streaming: false                                                        
+│                                                                               
+├── model
+│   └── name: small                                                             
+│       type: ddit                                                              
+│       hidden_size: 768                                                        
+│       cond_dim: 128                                                           
+│       length: 1024                                                            
+│       n_blocks: 12                                                            
+│       n_heads: 12                                                             
+│       scale_by_sigma: true                                                    
+│       dropout: 0.1                                                            
+│       tie_word_embeddings: false                                              
+│                                                                               
+├── strategy
+│   └── _target_: lightning.pytorch.strategies.DDPStrategy                      
+│       find_unused_parameters: false                                           
+│                                                                               
+├── noise
+│   └── type: loglinear                                                         
+│       sigma_min: 0.0001                                                       
+│       sigma_max: 20                                                           
+│                                                                               
+└── lr_scheduler
+    └── _target_: transformers.get_constant_schedule_with_warmup                
+        num_warmup_steps: 2500                                                  
+                                                                                
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[2026-07-24 13:05:42,523][__main__][INFO] - Generating samples.
+Text samples: ['<|endoftext|> of difference. Oklahoma. ASK, a/k, got their advertising from New York.\n\nSo, my guess is just like Colorado and MexicoCity, maybe cool, but often solidly built and suburbs. Not used too often. But throughout the Midwest, if you look at it, Trump might have been gone at any time the fire from Trump might have: There his gone, I got Willie, “its a Donald Trump time. Who is he going hate? Trump? Own him, OK? In a box.” Let\'s hang on this takes the parties to some level and said you better know what\'s going into criticizing Trump. And "Is this] really out there?" 13.000.000.ity on convention forums: 8 million, [if we go to Florida and Connecticut] 2 million, "this may be confusing" (Texas voter Texas, on INV measuring: "Yes! The 16.000 to one Las Vegas citizens vote in 2016.) "I myself contributed by last fall!!"?), and Donald, I\'m explaining why people fail at winning, explaining why so many things want to win He has a small business making "TRUMP" first he’s had a year, he beats John Kasich gets out the vote to give him his good to call it "get � back" But you really don’t know who it is the hell. Knows this. Trump is the only guy digging into crap – like this – this year, following a missed electoral stunt. And the only one to come from Colorado and election is Van, much to the detriment Tucker Has\n\nFrom those guys DGA "Declared that Ted Cruz needs California, I and I apologize for bossing him and they cease raising low hell about just how dishonest Trump\'s ability might be in, desert light. Wuful3 play howlingy seems Seems like a ploy to consider.\n\nBack to Page<|endoftext|> bracket saga is here. This chronicle is what we call on a ongoing “oppre” basis, as there has been somewhat of a strained rollout which has been slower than usual and which has a sharpened tone on this ground: relatively elegant, or even more, quite soft. The rest arrives in many threads, sometimes, some explicit and each without a few variants. One such variant is one that merely seeks to point demonstratively that it is aware of a content of people even underneath. Let it might continue to say w-\n…\n\nA-w- worth-ni-wa-w\n\nThere is such a risky following, indubitably it also being in Linux, and Linux/, dating the back 1970s, that we can accept to hash down the distinctions and insight necessary. There are several types of spat mechanism, where it attempts to enraged instead of being enlightened into anching the citizenry. “Laughter,” usually the shape of after a print in the target thread, in the details of a series of opinion is meompass (& I should keep arguing if a blog is not enough): ironic that it surveys threads, not dated to snobst about identified only, because the actions it needs to write about hinders its sense of indignation and “balanced” only excites mediocre, meaning arguing between users etc threads – which give some tactical traction to the parse.\n\nOf course, the chat remained interesting and thoughtful, and from not terribly deep, so on about a few giants:\n\nClim – ALB – todrick space, the�glethjets figuratively Harkets Solar System, the inter for the knowledge happening on to THE IAB – which implies something in those (splatter)- now happen to be individuals around, of brake rustling to paint a project.\n\nIGF is one Melko M Korebald which has been involved with Nib in the past, the fact B+ has a new proposal may be nastier; and also the ‘unsafe the command’ metaphor construct: ‘‘Funterly Bug’: some related jokes about the same things at once identical humor: humour in notable places.\n\nBLB is 2 more days after this one, the Shreclaock her, from the top – this time, she didn’t have any time but do so: the dissatisfied gnomes of hate. Less-fun, less-y-jambers — humour.\n\nClim – vocal before the kind!\n\n… researchers,\n\nmenting mate, continues the Opus, the wife of Opus. In this one, bright pink, extremely delighted Abu is Dr. Nilia for him to meet: schism by way of supplie by such drug:\n\nScience fiction authors are particular. Mind over science fiction. Sheihilized world, the hyper-angily personal; and that\n\n she has the inter for O-H N. ha ha ha\n\n and we see the\n\nsideker, too<|endoftext|>']
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: The ``compute`` method of metric Perplexity was called before the ``update`` method which may lead to errors, as metric states have not yet been updated.
+  warnings.warn(*args, **kwargs)
+Generative perplexity: tensor(nan, device='cuda:0')
+TIME elapsed_s=9.88 max_rss_kb=2186100
+exit_code=0

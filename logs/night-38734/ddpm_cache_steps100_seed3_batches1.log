@@ -1,0 +1,159 @@
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/lightning/fabric/__init__.py:41: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+Optional DiMamba backbone unavailable: No module named 'causal_conv1d'
+[rank: 0] Seed set to 3
+CONFIG
+├── mode
+│   └── sample_eval                                                             
+├── diffusion
+│   └── absorbing_state                                                         
+├── backbone
+│   └── hf_dit                                                                  
+├── parameterization
+│   └── subs                                                                    
+├── time_conditioning
+│   └── False                                                                   
+├── T
+│   └── 0                                                                       
+├── subs_masking
+│   └── False                                                                   
+├── seed
+│   └── 3                                                                       
+├── loader
+│   └── global_batch_size: 512                                                  
+│       eval_global_batch_size: 512                                             
+│       batch_size: 512                                                         
+│       eval_batch_size: 1                                                      
+│       num_workers: 0                                                          
+│       pin_memory: true                                                        
+│                                                                               
+├── sampling
+│   └── predictor: ddpm_cache                                                   
+│       steps: 100                                                              
+│       noise_removal: true                                                     
+│       num_sample_batches: 1                                                   
+│       num_sample_log: 2                                                       
+│       semi_ar: false                                                          
+│       stride_length: 1                                                        
+│       num_strides: 1                                                          
+│                                                                               
+├── training
+│   └── ema: 0.9999                                                             
+│       antithetic_sampling: true                                               
+│       importance_sampling: false                                              
+│       sampling_eps: 0.001                                                     
+│       change_of_variables: false                                              
+│                                                                               
+├── eval
+│   └── checkpoint_path: kuleshov-group/mdlm-owt                                
+│       disable_ema: false                                                      
+│       compute_generative_perplexity: false                                    
+│       perplexity_batch_size: 8                                                
+│       compute_perplexity_on_sanity: false                                     
+│       gen_ppl_eval_model_name_or_path: gpt2-large                             
+│       generate_samples: true                                                  
+│                                                                               
+├── optim
+│   └── weight_decay: 0                                                         
+│       lr: 0.0003                                                              
+│       beta1: 0.9                                                              
+│       beta2: 0.999                                                            
+│       eps: 1.0e-08                                                            
+│                                                                               
+├── trainer
+│   └── _target_: lightning.Trainer                                             
+│       accelerator: cuda                                                       
+│       num_nodes: 1                                                            
+│       devices: 1                                                              
+│       accumulate_grad_batches: 1                                              
+│       gradient_clip_val: 1.0                                                  
+│       precision: bf16                                                         
+│       num_sanity_val_steps: 2                                                 
+│       max_steps: 1000000                                                      
+│       log_every_n_steps: 10                                                   
+│       limit_train_batches: 1.0                                                
+│       limit_val_batches: 1.0                                                  
+│       val_check_interval: 10000                                               
+│                                                                               
+├── wandb
+│   └── project: text-diffusion                                                 
+│       notes: Mulan for text                                                   
+│       group: null                                                             
+│       job_type: null                                                          
+│       name: null                                                              
+│       id: None_3                                                              
+│       tags:                                                                   
+│       - loglinear                                                             
+│       - openwebtext-train                                                     
+│       - openwebtext-valid                                                     
+│       offline: true                                                           
+│                                                                               
+├── checkpointing
+│   └── save_dir: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache_steps10
+│       resume_from_ckpt: true                                                  
+│       resume_ckpt_path: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache
+│                                                                               
+├── callbacks
+│   └── checkpoint_every_n_steps:                                               
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         save_top_k: -1                                                        
+│         save_last: true                                                       
+│         dirpath: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache_steps1
+│         verbose: true                                                         
+│         auto_insert_metric_name: false                                        
+│         every_n_train_steps: 500                                              
+│       checkpoint_monitor:                                                     
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         monitor: val/nll                                                      
+│         mode: min                                                             
+│         save_top_k: 1                                                         
+│         save_last: false                                                      
+│         dirpath: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache_steps1
+│         filename: best                                                        
+│         auto_insert_metric_name: false                                        
+│         verbose: true                                                         
+│       learning_rate_monitor:                                                  
+│         _target_: lightning.pytorch.callbacks.LearningRateMonitor             
+│         logging_interval: step                                                
+│                                                                               
+├── data
+│   └── train: openwebtext-train                                                
+│       valid: openwebtext-valid                                                
+│       tokenizer_name_or_path: gpt2                                            
+│       cache_dir: /share/kuleshov/ssahoo/textdiffusion/data                    
+│       wrap: true                                                              
+│       streaming: false                                                        
+│                                                                               
+├── model
+│   └── name: small                                                             
+│       type: ddit                                                              
+│       hidden_size: 768                                                        
+│       cond_dim: 128                                                           
+│       length: 1024                                                            
+│       n_blocks: 12                                                            
+│       n_heads: 12                                                             
+│       scale_by_sigma: true                                                    
+│       dropout: 0.1                                                            
+│       tie_word_embeddings: false                                              
+│                                                                               
+├── strategy
+│   └── _target_: lightning.pytorch.strategies.DDPStrategy                      
+│       find_unused_parameters: false                                           
+│                                                                               
+├── noise
+│   └── type: loglinear                                                         
+│       sigma_min: 0.0001                                                       
+│       sigma_max: 20                                                           
+│                                                                               
+└── lr_scheduler
+    └── _target_: transformers.get_constant_schedule_with_warmup                
+        num_warmup_steps: 2500                                                  
+                                                                                
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[2026-07-24 18:04:05,249][__main__][INFO] - Generating samples.
+Text samples: ['<|endoftext|>year-old Oklahoma pastor who has been a frequent commenter of his own apostolic persuasion.\n\nYour buddy, left A. And Sacramento resident: Are you always as cool as Fox and saying "prova" and "penis"? But in your Priesthood where you do not control how all this works for [Fox].\n\nJT McClungson: There is a time I get upset, I can’t control what’s really going on. It’s possible that almost every moment I assert some kind of spiritual banality that takes on an inanitary spiritual identity. Whereas everyone would wake up into a stormy pond without going to the Garden, there always are scholars who will obey my sanctity by leaving their stuff behind to their [Rev2:53)] and stream. And in the beginning of 38’s account of Heavenly Authorities, on the second day, the one where everyone goes back to the Garden, Keith interrupted by explaining, "No, you will not fall asleep into my mansion, because I will sleep into your mansion. God protect me when anyone sleeps into my mansion." He then incidentally added that: "In this Marriage, you would not be a danger, and I would keep the house safe and I would show my love to myself, and say ‘God protect me and pray’ all when anyone falls their nights into my house.”\n\n[The author attempted to contact MRC for clarification and confirm the following context of this statement, but the response was denied; a quote otherwise warranted a response, if not my actual religion.]\n\nFrom The Big Bang: My understanding is that even the Church, comfortable and quarantined for this family is induced to ceasecommunication. This is because of it\'s unfaithfulness in fellowship with this unfaithful sheep and in reluctant to succibroth. I infer that to most of the gospel wins a sense of moral morality. This is as a blow to detachment, caused by the continued transgression of the Lord, especially on the line of marriage there. Through a conflated resserve: The "unholy fruit" who cannot be communal, as he does in Rev. 6 said: "He unworthy our neighbors himself," therefore, when we cannot exclude their lives so well that in such abundance, that we merely ignore all forms of sin that produce a loss of life, which is our intention. If there is a Day of the beast, a land where visitors are ostensibly at their own job defending them, disregards seeing its wife-in-repute concubine\'s criticisms rejected in Rev2. 38:8 ( For example actually claims that on this precedent there is a note bearing the objection to excommunication, reminding priests of theirs “revolence” the Deity’s own.)\nSpeaking to Husbands:\n\nThe good wife, who apparently is a mere adept canterter, and I fear that one day he will kill me. If he wants not keep striking at me He is, and I will live, because He is safe in my heart, live He is, if God wills me, and I live well, as and with him and all vows of his heart. I can freely share the sacrament. The Savior has asked you to give me charity. sometimes I note that, with much grace, God has remained firm and has spared me from such danger and has endowed me the ministry of giants. (the warning many authors/Bishops to oppose women in marriage in relation to being taught)\n\nThe sacrament is power, and people alone have power. God is a universal leader. Anyone confesses something as such that it does not have power different from individuals. rule is not a createit or social covenant. There are two impersonalizations in the scripture: merciful (1 Cor 2:28) and arrogant (2 Ser 2:25). He not only a truce but only met with valor. He put aside the commandment (1 Ser 4;9-20, 1&o). 1:2, BV 12): and at once, if he shall cease to the two ways (2BHistory 2:78-83). If the Church is human, indeed, it has taken on a wayward approach initially, obscuring in the Church the ego reality. It rests its own self-image upon the sense of the light of a divine destiny, whereby one can enhance its purpose without lusting doctrine or following the conclusions of the Book. If the man\'s writing is on all this ground, it is the Lord\'s providence: anti-Mormonism is therefore also a differently. Personally, I am writing LDS catechism for the local children oppressed by the idolatry. So if I veer toward Marie and need to make clear to the world that she is a sign of the power of this Church, she will have to put herself firmly under her own skin. The darkly and her face lies folded in its shadow. To<|endoftext|>']
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: The ``compute`` method of metric Perplexity was called before the ``update`` method which may lead to errors, as metric states have not yet been updated.
+  warnings.warn(*args, **kwargs)
+Generative perplexity: tensor(nan, device='cuda:0')
+[RESOURCE] elapsed_s=12.29 max_rss_kb=2228916
+[EXIT] 0

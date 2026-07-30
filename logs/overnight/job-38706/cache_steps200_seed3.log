@@ -1,0 +1,159 @@
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/lightning/fabric/__init__.py:41: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+Optional DiMamba backbone unavailable: No module named 'causal_conv1d'
+[rank: 0] Seed set to 3
+CONFIG
+├── mode
+│   └── sample_eval                                                             
+├── diffusion
+│   └── absorbing_state                                                         
+├── backbone
+│   └── hf_dit                                                                  
+├── parameterization
+│   └── subs                                                                    
+├── time_conditioning
+│   └── False                                                                   
+├── T
+│   └── 0                                                                       
+├── subs_masking
+│   └── False                                                                   
+├── seed
+│   └── 3                                                                       
+├── loader
+│   └── global_batch_size: 512                                                  
+│       eval_global_batch_size: 512                                             
+│       batch_size: 512                                                         
+│       eval_batch_size: 1                                                      
+│       num_workers: 0                                                          
+│       pin_memory: true                                                        
+│                                                                               
+├── sampling
+│   └── predictor: ddpm_cache                                                   
+│       steps: 200                                                              
+│       noise_removal: true                                                     
+│       num_sample_batches: 1                                                   
+│       num_sample_log: 2                                                       
+│       semi_ar: false                                                          
+│       stride_length: 1                                                        
+│       num_strides: 1                                                          
+│                                                                               
+├── training
+│   └── ema: 0.9999                                                             
+│       antithetic_sampling: true                                               
+│       importance_sampling: false                                              
+│       sampling_eps: 0.001                                                     
+│       change_of_variables: false                                              
+│                                                                               
+├── eval
+│   └── checkpoint_path: kuleshov-group/mdlm-owt                                
+│       disable_ema: false                                                      
+│       compute_generative_perplexity: false                                    
+│       perplexity_batch_size: 8                                                
+│       compute_perplexity_on_sanity: false                                     
+│       gen_ppl_eval_model_name_or_path: gpt2-large                             
+│       generate_samples: true                                                  
+│                                                                               
+├── optim
+│   └── weight_decay: 0                                                         
+│       lr: 0.0003                                                              
+│       beta1: 0.9                                                              
+│       beta2: 0.999                                                            
+│       eps: 1.0e-08                                                            
+│                                                                               
+├── trainer
+│   └── _target_: lightning.Trainer                                             
+│       accelerator: cuda                                                       
+│       num_nodes: 1                                                            
+│       devices: 1                                                              
+│       accumulate_grad_batches: 1                                              
+│       gradient_clip_val: 1.0                                                  
+│       precision: bf16                                                         
+│       num_sanity_val_steps: 2                                                 
+│       max_steps: 1000000                                                      
+│       log_every_n_steps: 10                                                   
+│       limit_train_batches: 1.0                                                
+│       limit_val_batches: 1.0                                                  
+│       val_check_interval: 10000                                               
+│                                                                               
+├── wandb
+│   └── project: text-diffusion                                                 
+│       notes: Mulan for text                                                   
+│       group: null                                                             
+│       job_type: null                                                          
+│       name: null                                                              
+│       id: None_3                                                              
+│       tags:                                                                   
+│       - loglinear                                                             
+│       - openwebtext-train                                                     
+│       - openwebtext-valid                                                     
+│       offline: true                                                           
+│                                                                               
+├── checkpointing
+│   └── save_dir: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/1307
+│       resume_from_ckpt: true                                                  
+│       resume_ckpt_path: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07
+│                                                                               
+├── callbacks
+│   └── checkpoint_every_n_steps:                                               
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         save_top_k: -1                                                        
+│         save_last: true                                                       
+│         dirpath: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/130
+│         verbose: true                                                         
+│         auto_insert_metric_name: false                                        
+│         every_n_train_steps: 500                                              
+│       checkpoint_monitor:                                                     
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         monitor: val/nll                                                      
+│         mode: min                                                             
+│         save_top_k: 1                                                         
+│         save_last: false                                                      
+│         dirpath: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/130
+│         filename: best                                                        
+│         auto_insert_metric_name: false                                        
+│         verbose: true                                                         
+│       learning_rate_monitor:                                                  
+│         _target_: lightning.pytorch.callbacks.LearningRateMonitor             
+│         logging_interval: step                                                
+│                                                                               
+├── data
+│   └── train: openwebtext-train                                                
+│       valid: openwebtext-valid                                                
+│       tokenizer_name_or_path: gpt2                                            
+│       cache_dir: /share/kuleshov/ssahoo/textdiffusion/data                    
+│       wrap: true                                                              
+│       streaming: false                                                        
+│                                                                               
+├── model
+│   └── name: small                                                             
+│       type: ddit                                                              
+│       hidden_size: 768                                                        
+│       cond_dim: 128                                                           
+│       length: 1024                                                            
+│       n_blocks: 12                                                            
+│       n_heads: 12                                                             
+│       scale_by_sigma: true                                                    
+│       dropout: 0.1                                                            
+│       tie_word_embeddings: false                                              
+│                                                                               
+├── strategy
+│   └── _target_: lightning.pytorch.strategies.DDPStrategy                      
+│       find_unused_parameters: false                                           
+│                                                                               
+├── noise
+│   └── type: loglinear                                                         
+│       sigma_min: 0.0001                                                       
+│       sigma_max: 20                                                           
+│                                                                               
+└── lr_scheduler
+    └── _target_: transformers.get_constant_schedule_with_warmup                
+        num_warmup_steps: 2500                                                  
+                                                                                
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[2026-07-24 13:07:19,347][__main__][INFO] - Generating samples.
+Text samples: ["<|endoftext|> you can marry someone who’s a bit six? And too many?’\n\nSupreme Rule? Ayanar Sagar’s [Hindu Dr.] Mahinder Bhutva, and Vish Manis’ – with what he calls ‘grudgingly crannies for [Bhakfi] Prince Duttunga’. From ‘Give Up, Grow Up’, Ashakka Bhop and Marta are more symbolic than much mundane, finishing in two tracks with some half-formed banjo style takes on an Maharishi.\n\nChhinnalanti\n\nGendy’s Purifying Garden as a ‘sign of incessant mediocrity while leaving their stuff behind on their [belly]’ and stream hanging around and committing your inner Delhi’s ordery, set out on a grand tour up the wilderness where everything the world was and will be great, whichever destination the temple chooses to reside. /169845 hour\n\nMy biggest problem with God is peace. I realize that this solution fits into the problem of listening to God and that I should forego it, and try to be somewhere where I could find nature and make myself safe. For me, that because it’s described ‘as a solvable challenge’ — it’s a gift to God to create peace.\n\nWhen I was born where I wanted to go and believe in peace, and to know it, to listen while I was trying to shock-teek it relevance to my current condition:\n\nMukagan Sadahant Bai Meru’s most comfortable radio series? This for Christians and Jews in a heavy-farm-hat Hindu sehana from 1983 that begins in “One gopeaceful in the form of one succumbing it.” Return to Kanika’s teaching of Empathy in the Tamil language as a form of detachment. Note how the rampage surrounding the steep garden, where Hindu people and Buddhists plant each site, surrounds the acharahaithil kunja stretch.\n\nThe communal mandate must be accepted in moderation and ideally, so too can being our neighbors. But we have to tolerate these and our lives to be proper.\n\nIn conclusion to all these, I dedise that a marriage to create tranquillity is either by jumping outside and making something less fun to do, or won’t even be worth the job.\n\nYards, Lord Sweddin\n\nM Chaubi's onlooker in Mumbai passes around “8 other people to actually serve the interests of Mumbai”. © March 2910\n\nTo live here seems out of the predictable “do list” for India’s most populous state. However, poverty is poverty, dredging and endemic inequities, a wide range of media influences, and an influx of economic cash, all of which just doesn’t keep growing at today's high rate.<|endoftext|>Large-scale surveys of what people believe is right and wrong have identified a disturbing research finding: that, as all things are, satisfaction with religion and the development of personal experience decreases. People generally share the standards of their culture regardless of religious beliefs. Religious theories are sometimes questioned by scientists, but much of these findings have remained largely the same despite input from interest groups and professional associations over the past several decades. Powerful interactions among many people have even led to instances where religious and religious beliefs (illingly) discovered results for themselves.\n\nMost of the survey participants studied in the study by the Pew Research Center, dating back to 2010 reported having levels of identification different from individuals themselves that resulted in lower prosperity and fewer social connections. A few of these characterizations included the following: those highly satisfied with religion (all women) met more than a person in their group (for 13% men), and only met and/or occasionally in a group of 6, for 1 or 4 in the same year (for 7 men). who were satisfied with each group did not try for once a year exclusively to meet one or two people for their friends or 2 of the same people. Religion also evoked multiple personality characteristics acrossnot from Eastern Europe’s Greco gods) but from particularisms associated with Christianism; indeed, female self-identified who reported their satisfaction with their beliefs accounted for less than one person than the average of respondents.\n\nAdding to their conclusions, the researchers noted, “Perhaps it is cultural knowledge about personal morality and personal experience that are conflictful with religious belief … Perhaps the religious beliefs reflect a universal cultural view prescribed by beliefs about hierarchy and tribalism. This intuitive human understanding of all misandry means how minds view pluralism and democracy has never been more clear in the world today.” The findings build on the findings of Italian philosophy professor Angel Socorro who suggested the acceptance and universal knowledge of religion and other cultures lies within societies. His way of<|endoftext|>"]
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: The ``compute`` method of metric Perplexity was called before the ``update`` method which may lead to errors, as metric states have not yet been updated.
+  warnings.warn(*args, **kwargs)
+Generative perplexity: tensor(nan, device='cuda:0')
+TIME elapsed_s=12.45 max_rss_kb=2190008
+exit_code=0

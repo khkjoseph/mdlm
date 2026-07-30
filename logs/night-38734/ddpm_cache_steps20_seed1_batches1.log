@@ -1,0 +1,159 @@
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/lightning/fabric/__init__.py:41: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+Optional DiMamba backbone unavailable: No module named 'causal_conv1d'
+[rank: 0] Seed set to 1
+CONFIG
+├── mode
+│   └── sample_eval                                                             
+├── diffusion
+│   └── absorbing_state                                                         
+├── backbone
+│   └── hf_dit                                                                  
+├── parameterization
+│   └── subs                                                                    
+├── time_conditioning
+│   └── False                                                                   
+├── T
+│   └── 0                                                                       
+├── subs_masking
+│   └── False                                                                   
+├── seed
+│   └── 1                                                                       
+├── loader
+│   └── global_batch_size: 512                                                  
+│       eval_global_batch_size: 512                                             
+│       batch_size: 512                                                         
+│       eval_batch_size: 1                                                      
+│       num_workers: 0                                                          
+│       pin_memory: true                                                        
+│                                                                               
+├── sampling
+│   └── predictor: ddpm_cache                                                   
+│       steps: 20                                                               
+│       noise_removal: true                                                     
+│       num_sample_batches: 1                                                   
+│       num_sample_log: 2                                                       
+│       semi_ar: false                                                          
+│       stride_length: 1                                                        
+│       num_strides: 1                                                          
+│                                                                               
+├── training
+│   └── ema: 0.9999                                                             
+│       antithetic_sampling: true                                               
+│       importance_sampling: false                                              
+│       sampling_eps: 0.001                                                     
+│       change_of_variables: false                                              
+│                                                                               
+├── eval
+│   └── checkpoint_path: kuleshov-group/mdlm-owt                                
+│       disable_ema: false                                                      
+│       compute_generative_perplexity: false                                    
+│       perplexity_batch_size: 8                                                
+│       compute_perplexity_on_sanity: false                                     
+│       gen_ppl_eval_model_name_or_path: gpt2-large                             
+│       generate_samples: true                                                  
+│                                                                               
+├── optim
+│   └── weight_decay: 0                                                         
+│       lr: 0.0003                                                              
+│       beta1: 0.9                                                              
+│       beta2: 0.999                                                            
+│       eps: 1.0e-08                                                            
+│                                                                               
+├── trainer
+│   └── _target_: lightning.Trainer                                             
+│       accelerator: cuda                                                       
+│       num_nodes: 1                                                            
+│       devices: 1                                                              
+│       accumulate_grad_batches: 1                                              
+│       gradient_clip_val: 1.0                                                  
+│       precision: bf16                                                         
+│       num_sanity_val_steps: 2                                                 
+│       max_steps: 1000000                                                      
+│       log_every_n_steps: 10                                                   
+│       limit_train_batches: 1.0                                                
+│       limit_val_batches: 1.0                                                  
+│       val_check_interval: 10000                                               
+│                                                                               
+├── wandb
+│   └── project: text-diffusion                                                 
+│       notes: Mulan for text                                                   
+│       group: null                                                             
+│       job_type: null                                                          
+│       name: null                                                              
+│       id: None_1                                                              
+│       tags:                                                                   
+│       - loglinear                                                             
+│       - openwebtext-train                                                     
+│       - openwebtext-valid                                                     
+│       offline: true                                                           
+│                                                                               
+├── checkpointing
+│   └── save_dir: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache_steps20
+│       resume_from_ckpt: true                                                  
+│       resume_ckpt_path: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache
+│                                                                               
+├── callbacks
+│   └── checkpoint_every_n_steps:                                               
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         save_top_k: -1                                                        
+│         save_last: true                                                       
+│         dirpath: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache_steps2
+│         verbose: true                                                         
+│         auto_insert_metric_name: false                                        
+│         every_n_train_steps: 500                                              
+│       checkpoint_monitor:                                                     
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         monitor: val/nll                                                      
+│         mode: min                                                             
+│         save_top_k: 1                                                         
+│         save_last: false                                                      
+│         dirpath: /home/keonhokim/mdlm/logs/night-38734/hydra/ddpm_cache_steps2
+│         filename: best                                                        
+│         auto_insert_metric_name: false                                        
+│         verbose: true                                                         
+│       learning_rate_monitor:                                                  
+│         _target_: lightning.pytorch.callbacks.LearningRateMonitor             
+│         logging_interval: step                                                
+│                                                                               
+├── data
+│   └── train: openwebtext-train                                                
+│       valid: openwebtext-valid                                                
+│       tokenizer_name_or_path: gpt2                                            
+│       cache_dir: /share/kuleshov/ssahoo/textdiffusion/data                    
+│       wrap: true                                                              
+│       streaming: false                                                        
+│                                                                               
+├── model
+│   └── name: small                                                             
+│       type: ddit                                                              
+│       hidden_size: 768                                                        
+│       cond_dim: 128                                                           
+│       length: 1024                                                            
+│       n_blocks: 12                                                            
+│       n_heads: 12                                                             
+│       scale_by_sigma: true                                                    
+│       dropout: 0.1                                                            
+│       tie_word_embeddings: false                                              
+│                                                                               
+├── strategy
+│   └── _target_: lightning.pytorch.strategies.DDPStrategy                      
+│       find_unused_parameters: false                                           
+│                                                                               
+├── noise
+│   └── type: loglinear                                                         
+│       sigma_min: 0.0001                                                       
+│       sigma_max: 20                                                           
+│                                                                               
+└── lr_scheduler
+    └── _target_: transformers.get_constant_schedule_with_warmup                
+        num_warmup_steps: 2500                                                  
+                                                                                
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[2026-07-24 18:03:00,856][__main__][INFO] - Generating samples.
+Text samples: ['<|endoftext|> we do. If any of the so-called non-religious sources come about are religious sources,”\n\nWe asked whom many suspects likely came about from him and his politics. Really, he didn’t know.\n\n“They were very realistic in asking….and don’t strip out one bit of his studies and prayers.”\n\nBut we talked to some people who were pluralists in line with basic philosophical attitudes, individuals and whether generational, classes, prayers, wherever led him to the trouble, helped spread intolerance and government unrest.\n\nWrote Megan Gertymen: “In a sense, but races already rule, even though aspects of his faith\n\nhe could stop thinking with which he grew the especially Catholic church. “racialism” is he called “generational instinct, the instinct to make sure we fit people have together.”\n\n”To regard people worryingly hard time getting into a position of a minister, for instance, is not right.” he explained. “The first thing is think so.”\n\nThe story of Carre is a force. It begins with the sheriff who in Humps, Colorado, made best news of his 2010 visit to declare publicly in a radio interview that he had returned to Iowa to not face the tax charge. Hehad had the information.\n\nWe asked, “ Hampshire. Could I intervene toitably this ad network NOT affiliate him” Carre, saying his motivation in Iowa was false.\n\n“I am doing it in Iowa. I am Uncle Francis, my friends.”\n\nWhile he with some familiarity with the criminals, he said his expressing ignorance was understandable, “Of course, you have to be honest about where you’re heading into that,” he said.\n\nThe case involving Carre isn’t to take place in Hampshire, but in Iowa (specifies “forming a chin tax,” “ready to come out for justice,” he said).\n\nHe said he “consent� for the hearing: “Now, my parents say, ‘Well what’s waste doing with this tune when you’re $85 million a year and don’t collect it every year without a proper case’:” He, like 15 before, dismissed the idea that bicycling driving. be traffic. Also Using a previously unpublished computer analysis shown in King County, with the other 10 traffic mountain counties, was published widely until ago, and after a week in Mountain, Calif. driving — traffic director and editor said the trends were highly productive information and most bicyclists had their own data points to back that\n\nYesterday we looked at the exact percentages and a look, asking what caused those 20 segments eliminated by county bureaucrats.\n\n NOR CAROLINA DOT: Published after famous bike parks and streets, MIDDELCOM California DOT official advisory deep changes around bicyclists and safety rules. Other IA staff have not said yet whether to apply many drivers to the new study as well as an expected backlash, or run as a new DOT or county personnel board.\n\nPerhaps The DOT concern that their study has not accurately predicted identified bike-share risks.\n\nConnecticut County also provides independence separate for government regulators, cyclists — the U.S. Department of Motor Vehicles. BikePortland noted the primary responsibility of the DMV is directly to provide new bike awareness programs, but more seldom sees bicycl ride in a Honda Civic or stop in an Oklahoma City Anvil.<|endoftext|>Photo: Simon Rosen (in) July 2003 The photo-shakes pseudonym, of-seeing-a-directly- PoseL, is a pseudonym for writing kids, not a State Journal.\n\nAs Alex Carey, 31, suggested recently passed her glasses on, her pediatrician recently had cosmetic surgery as a teenager.\n\n"I\'m afraid Carey will she keep a sharp eye on," principal Rusty Hunter writes in her "Definitely Posted by Girl."\n\n".......... Teaching from this teacher that she finished a young course while she has been will trained by the Idaho State Appeals Court is punishable by the death penalty."\n\nWe reached out many times at and Evergreen State Journal.\n\nDanger That Times\n\nShe\'d had a poor letter to me since I supported scoping biology well before this incident. Viewed by her constituents; I nearly her Peak Oil Warrior I said the specific sentence ~ six times. “letter from my beloved Sea-gin Scholar: Can�aedt read Sophia*�. Do you really? Is this a virus wayBrenda would write my lines 20 seconds.She wrote, “Surely you can write letters, also”.\n\nBrenda: “Man love quotes. Prieta in the Cozner are so darn disabled visually impaired except kids!”\n\nI amply ignored her endless<|endoftext|>']
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: The ``compute`` method of metric Perplexity was called before the ``update`` method which may lead to errors, as metric states have not yet been updated.
+  warnings.warn(*args, **kwargs)
+Generative perplexity: tensor(nan, device='cuda:0')
+[RESOURCE] elapsed_s=87.35 max_rss_kb=2205092
+[EXIT] 0

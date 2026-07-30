@@ -1,0 +1,44 @@
+Job ID: 38706
+Hostname: log-node03
+Date: Fri Jul 24 13:05:06 KST 2026
+Starting cache_steps20_seed1 at Fri Jul 24 13:05:13 KST 2026
+Finished cache_steps20_seed1, status=0 at Fri Jul 24 13:05:28 KST 2026
+Starting cache_steps20_seed2 at Fri Jul 24 13:05:28 KST 2026
+Finished cache_steps20_seed2, status=0 at Fri Jul 24 13:05:37 KST 2026
+Starting cache_steps20_seed3 at Fri Jul 24 13:05:37 KST 2026
+Finished cache_steps20_seed3, status=0 at Fri Jul 24 13:05:47 KST 2026
+Starting cache_steps50_seed1 at Fri Jul 24 13:05:47 KST 2026
+Finished cache_steps50_seed1, status=0 at Fri Jul 24 13:05:56 KST 2026
+Starting cache_steps50_seed2 at Fri Jul 24 13:05:56 KST 2026
+Finished cache_steps50_seed2, status=0 at Fri Jul 24 13:06:05 KST 2026
+Starting cache_steps50_seed3 at Fri Jul 24 13:06:05 KST 2026
+Finished cache_steps50_seed3, status=0 at Fri Jul 24 13:06:15 KST 2026
+Starting cache_steps100_seed1 at Fri Jul 24 13:06:15 KST 2026
+Finished cache_steps100_seed1, status=0 at Fri Jul 24 13:06:27 KST 2026
+Starting cache_steps100_seed2 at Fri Jul 24 13:06:27 KST 2026
+Finished cache_steps100_seed2, status=0 at Fri Jul 24 13:06:38 KST 2026
+Starting cache_steps100_seed3 at Fri Jul 24 13:06:38 KST 2026
+Finished cache_steps100_seed3, status=0 at Fri Jul 24 13:06:49 KST 2026
+Starting cache_steps200_seed1 at Fri Jul 24 13:06:49 KST 2026
+Finished cache_steps200_seed1, status=0 at Fri Jul 24 13:07:01 KST 2026
+Starting cache_steps200_seed2 at Fri Jul 24 13:07:01 KST 2026
+Finished cache_steps200_seed2, status=0 at Fri Jul 24 13:07:14 KST 2026
+Starting cache_steps200_seed3 at Fri Jul 24 13:07:14 KST 2026
+Finished cache_steps200_seed3, status=0 at Fri Jul 24 13:07:26 KST 2026
+Starting cache_steps500_seed1 at Fri Jul 24 13:07:26 KST 2026
+Finished cache_steps500_seed1, status=0 at Fri Jul 24 13:07:46 KST 2026
+Starting cache_steps500_seed2 at Fri Jul 24 13:07:46 KST 2026
+Finished cache_steps500_seed2, status=0 at Fri Jul 24 13:08:03 KST 2026
+Starting cache_steps500_seed3 at Fri Jul 24 13:08:03 KST 2026
+Finished cache_steps500_seed3, status=0 at Fri Jul 24 13:08:21 KST 2026
+Starting cache_steps1000_seed1 at Fri Jul 24 13:08:21 KST 2026
+Finished cache_steps1000_seed1, status=0 at Fri Jul 24 13:08:44 KST 2026
+Starting cache_steps1000_seed2 at Fri Jul 24 13:08:44 KST 2026
+Finished cache_steps1000_seed2, status=0 at Fri Jul 24 13:09:08 KST 2026
+Starting cache_steps1000_seed3 at Fri Jul 24 13:09:08 KST 2026
+Finished cache_steps1000_seed3, status=0 at Fri Jul 24 13:09:31 KST 2026
+Starting cache_steps1000_ten_samples at Fri Jul 24 13:09:31 KST 2026
+Finished cache_steps1000_ten_samples, status=0 at Fri Jul 24 13:12:06 KST 2026
+Starting ddpm_steps1000_seed1 at Fri Jul 24 13:12:06 KST 2026
+Finished ddpm_steps1000_seed1, status=0 at Fri Jul 24 13:12:42 KST 2026
+All experiments completed at Fri Jul 24 13:12:42 KST 2026

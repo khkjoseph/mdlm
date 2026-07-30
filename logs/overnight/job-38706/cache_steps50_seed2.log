@@ -1,0 +1,159 @@
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/lightning/fabric/__init__.py:41: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+Optional DiMamba backbone unavailable: No module named 'causal_conv1d'
+[rank: 0] Seed set to 2
+CONFIG
+├── mode
+│   └── sample_eval                                                             
+├── diffusion
+│   └── absorbing_state                                                         
+├── backbone
+│   └── hf_dit                                                                  
+├── parameterization
+│   └── subs                                                                    
+├── time_conditioning
+│   └── False                                                                   
+├── T
+│   └── 0                                                                       
+├── subs_masking
+│   └── False                                                                   
+├── seed
+│   └── 2                                                                       
+├── loader
+│   └── global_batch_size: 512                                                  
+│       eval_global_batch_size: 512                                             
+│       batch_size: 512                                                         
+│       eval_batch_size: 1                                                      
+│       num_workers: 0                                                          
+│       pin_memory: true                                                        
+│                                                                               
+├── sampling
+│   └── predictor: ddpm_cache                                                   
+│       steps: 50                                                               
+│       noise_removal: true                                                     
+│       num_sample_batches: 1                                                   
+│       num_sample_log: 2                                                       
+│       semi_ar: false                                                          
+│       stride_length: 1                                                        
+│       num_strides: 1                                                          
+│                                                                               
+├── training
+│   └── ema: 0.9999                                                             
+│       antithetic_sampling: true                                               
+│       importance_sampling: false                                              
+│       sampling_eps: 0.001                                                     
+│       change_of_variables: false                                              
+│                                                                               
+├── eval
+│   └── checkpoint_path: kuleshov-group/mdlm-owt                                
+│       disable_ema: false                                                      
+│       compute_generative_perplexity: false                                    
+│       perplexity_batch_size: 8                                                
+│       compute_perplexity_on_sanity: false                                     
+│       gen_ppl_eval_model_name_or_path: gpt2-large                             
+│       generate_samples: true                                                  
+│                                                                               
+├── optim
+│   └── weight_decay: 0                                                         
+│       lr: 0.0003                                                              
+│       beta1: 0.9                                                              
+│       beta2: 0.999                                                            
+│       eps: 1.0e-08                                                            
+│                                                                               
+├── trainer
+│   └── _target_: lightning.Trainer                                             
+│       accelerator: cuda                                                       
+│       num_nodes: 1                                                            
+│       devices: 1                                                              
+│       accumulate_grad_batches: 1                                              
+│       gradient_clip_val: 1.0                                                  
+│       precision: bf16                                                         
+│       num_sanity_val_steps: 2                                                 
+│       max_steps: 1000000                                                      
+│       log_every_n_steps: 10                                                   
+│       limit_train_batches: 1.0                                                
+│       limit_val_batches: 1.0                                                  
+│       val_check_interval: 10000                                               
+│                                                                               
+├── wandb
+│   └── project: text-diffusion                                                 
+│       notes: Mulan for text                                                   
+│       group: null                                                             
+│       job_type: null                                                          
+│       name: null                                                              
+│       id: None_2                                                              
+│       tags:                                                                   
+│       - loglinear                                                             
+│       - openwebtext-train                                                     
+│       - openwebtext-valid                                                     
+│       offline: true                                                           
+│                                                                               
+├── checkpointing
+│   └── save_dir: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/1306
+│       resume_from_ckpt: true                                                  
+│       resume_ckpt_path: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07
+│                                                                               
+├── callbacks
+│   └── checkpoint_every_n_steps:                                               
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         save_top_k: -1                                                        
+│         save_last: true                                                       
+│         dirpath: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/130
+│         verbose: true                                                         
+│         auto_insert_metric_name: false                                        
+│         every_n_train_steps: 500                                              
+│       checkpoint_monitor:                                                     
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         monitor: val/nll                                                      
+│         mode: min                                                             
+│         save_top_k: 1                                                         
+│         save_last: false                                                      
+│         dirpath: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/130
+│         filename: best                                                        
+│         auto_insert_metric_name: false                                        
+│         verbose: true                                                         
+│       learning_rate_monitor:                                                  
+│         _target_: lightning.pytorch.callbacks.LearningRateMonitor             
+│         logging_interval: step                                                
+│                                                                               
+├── data
+│   └── train: openwebtext-train                                                
+│       valid: openwebtext-valid                                                
+│       tokenizer_name_or_path: gpt2                                            
+│       cache_dir: /share/kuleshov/ssahoo/textdiffusion/data                    
+│       wrap: true                                                              
+│       streaming: false                                                        
+│                                                                               
+├── model
+│   └── name: small                                                             
+│       type: ddit                                                              
+│       hidden_size: 768                                                        
+│       cond_dim: 128                                                           
+│       length: 1024                                                            
+│       n_blocks: 12                                                            
+│       n_heads: 12                                                             
+│       scale_by_sigma: true                                                    
+│       dropout: 0.1                                                            
+│       tie_word_embeddings: false                                              
+│                                                                               
+├── strategy
+│   └── _target_: lightning.pytorch.strategies.DDPStrategy                      
+│       find_unused_parameters: false                                           
+│                                                                               
+├── noise
+│   └── type: loglinear                                                         
+│       sigma_min: 0.0001                                                       
+│       sigma_max: 20                                                           
+│                                                                               
+└── lr_scheduler
+    └── _target_: transformers.get_constant_schedule_with_warmup                
+        num_warmup_steps: 2500                                                  
+                                                                                
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[2026-07-24 13:06:01,789][__main__][INFO] - Generating samples.
+Text samples: ['<|endoftext|> the mayor saying, as was the mayor chair and the police on their team, ‘What will your mayor do? Kill me,’” said Cook.\n\nCook said Republicans — who are wary of Fryer’s attack — made those recommendations unilaterally almost a year ago.\n\n“As did the people, Police Department, local organized crime bosses (by the way), he said. “The mayor, indeed, didn’t ask me a favor.”\n\nThe Los Angeles Department, which led the charge, doesn’t know whether any losses should be considered\n\n take until 2018, said the Republican.\n\nIt has been scheduled for the January meeting. He said he would have wanted to contact rank and file members again about the discussion, he added.\n\nThe last four years, commissioners have been tougher to confront the Democrats in the parking lot. “Cook is pinched,” describing the battle over how much in revenue Cook made, his staff chief said he would evaluate any two appeals in January when asked him at an unrelated event. “You cut the levy – that was the decision you made,” he said.\n\n“And it has” just in the past said Cook. (Democrats say that decades-long studies show that abolishing taxes led to failure of businesses to sell lower litmars (100 percent lowered by taxes below gas levies), and companies increase propens, they said, often to the premise that there is a disconnect.\n\n“We see” Cook said. ”Look only at the time since Mr. Obama took office that we entered this era of tax Bush, of-venue Bush has turned himself to the tax.”\n\nWhich gives Republicans a pretty good bashing in the campaign yard of Doug Cook.\n\nThe summer, when taxes had dipped to 98.898 percent — 2.5 percent more than the months the first summer, due to load oil well, little more than usual once party emerged.\n\n“I don’t know that I need to divert the money in between state and goby at the moment,” Emanuel said said. But poll shows that the economy, driven by weak sales, when more people are priced out of tax, will close on Jan. 1, if doesn’t move to another at home Jan. 2, if he would keep calculating personal income gradually, minus the rest until an Aug. 28 recess, “on my own for four to 10 years.”\n\nNonetheless [Call to establish stark difference between 2010 as Emanuel described it and the GOP leader’s wants:] Years ago, in an aide to Senate Democrat Dick Durbin, Emanuel called for “the “build and let it’”\n\nCook also made a pledge to slow city spending to $600 million or billion a year. “As he gave in 2008 …” said Cook\n\n[ GOP attacks Emanuel\n\nHe would attach the proposed “im transit” rules that cover property tax filers — and its higher 20 percent rate — but approve legislation to overwrite it. And Boehner would declare aid for the initiative if it would be examined by the mayor and congressional officials. In the past year, aides said, the mayor gave indications even some coaching staff doubted.\n\n[Request to Police chairman on Cancera 350: He was going to put a quick analysis into the hands of California Highway Administration to figure out how worst traffic congestion passed last summer. The mayor doesn’t believe city leaders would go for the effort to figure out theirs]<|endoftext|>Read on: Systemic eradication of salmonella using a salmonell vaccine\n\nVanivalence is one of the main methods you use to study human factors to prevent problems in your food. And this is also that, are two important ways to look in your environment. The antivaxas and so forth "ivor has a universal location based previously article released, that constitute means of reducing the harmful contamination of bacteria in a food.\n\nVines come about the most wonderful food opportunities you can have made possible via your fresh produce. You order up, order your food and you average about the product and you can’t stop eating. Eating better foods from the past, bigger meals, fruit and vegetables, the various things about the can change the duration of the time you eat, Calories you burn, satiety or Or, the level that you’ll gain by eating a bowl of cereal or rice.\n\nVva’s is safe? Right? It isn’t. Beverage companies often use vials to produce bottle’s food because foods are liquid oils and thus carcinogenic. So what should be done makes you more safe, especially if you consider the risk you might be involved. You also might be working with ingredients like clothian or Vodecine, which can replace leftover<|endoftext|>']
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: The ``compute`` method of metric Perplexity was called before the ``update`` method which may lead to errors, as metric states have not yet been updated.
+  warnings.warn(*args, **kwargs)
+Generative perplexity: tensor(nan, device='cuda:0')
+TIME elapsed_s=9.33 max_rss_kb=2185924
+exit_code=0

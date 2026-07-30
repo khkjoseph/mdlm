@@ -1,0 +1,159 @@
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/lightning/fabric/__init__.py:41: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+Optional DiMamba backbone unavailable: No module named 'causal_conv1d'
+[rank: 0] Seed set to 2
+CONFIG
+├── mode
+│   └── sample_eval                                                             
+├── diffusion
+│   └── absorbing_state                                                         
+├── backbone
+│   └── hf_dit                                                                  
+├── parameterization
+│   └── subs                                                                    
+├── time_conditioning
+│   └── False                                                                   
+├── T
+│   └── 0                                                                       
+├── subs_masking
+│   └── False                                                                   
+├── seed
+│   └── 2                                                                       
+├── loader
+│   └── global_batch_size: 512                                                  
+│       eval_global_batch_size: 512                                             
+│       batch_size: 512                                                         
+│       eval_batch_size: 1                                                      
+│       num_workers: 0                                                          
+│       pin_memory: true                                                        
+│                                                                               
+├── sampling
+│   └── predictor: ddpm_cache                                                   
+│       steps: 20                                                               
+│       noise_removal: true                                                     
+│       num_sample_batches: 1                                                   
+│       num_sample_log: 2                                                       
+│       semi_ar: false                                                          
+│       stride_length: 1                                                        
+│       num_strides: 1                                                          
+│                                                                               
+├── training
+│   └── ema: 0.9999                                                             
+│       antithetic_sampling: true                                               
+│       importance_sampling: false                                              
+│       sampling_eps: 0.001                                                     
+│       change_of_variables: false                                              
+│                                                                               
+├── eval
+│   └── checkpoint_path: kuleshov-group/mdlm-owt                                
+│       disable_ema: false                                                      
+│       compute_generative_perplexity: false                                    
+│       perplexity_batch_size: 8                                                
+│       compute_perplexity_on_sanity: false                                     
+│       gen_ppl_eval_model_name_or_path: gpt2-large                             
+│       generate_samples: true                                                  
+│                                                                               
+├── optim
+│   └── weight_decay: 0                                                         
+│       lr: 0.0003                                                              
+│       beta1: 0.9                                                              
+│       beta2: 0.999                                                            
+│       eps: 1.0e-08                                                            
+│                                                                               
+├── trainer
+│   └── _target_: lightning.Trainer                                             
+│       accelerator: cuda                                                       
+│       num_nodes: 1                                                            
+│       devices: 1                                                              
+│       accumulate_grad_batches: 1                                              
+│       gradient_clip_val: 1.0                                                  
+│       precision: bf16                                                         
+│       num_sanity_val_steps: 2                                                 
+│       max_steps: 1000000                                                      
+│       log_every_n_steps: 10                                                   
+│       limit_train_batches: 1.0                                                
+│       limit_val_batches: 1.0                                                  
+│       val_check_interval: 10000                                               
+│                                                                               
+├── wandb
+│   └── project: text-diffusion                                                 
+│       notes: Mulan for text                                                   
+│       group: null                                                             
+│       job_type: null                                                          
+│       name: null                                                              
+│       id: None_2                                                              
+│       tags:                                                                   
+│       - loglinear                                                             
+│       - openwebtext-train                                                     
+│       - openwebtext-valid                                                     
+│       offline: true                                                           
+│                                                                               
+├── checkpointing
+│   └── save_dir: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/1305
+│       resume_from_ckpt: true                                                  
+│       resume_ckpt_path: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07
+│                                                                               
+├── callbacks
+│   └── checkpoint_every_n_steps:                                               
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         save_top_k: -1                                                        
+│         save_last: true                                                       
+│         dirpath: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/130
+│         verbose: true                                                         
+│         auto_insert_metric_name: false                                        
+│         every_n_train_steps: 500                                              
+│       checkpoint_monitor:                                                     
+│         _target_: lightning.pytorch.callbacks.ModelCheckpoint                 
+│         monitor: val/nll                                                      
+│         mode: min                                                             
+│         save_top_k: 1                                                         
+│         save_last: false                                                      
+│         dirpath: /home/keonhokim/mdlm/outputs/openwebtext-train/2026.07.24/130
+│         filename: best                                                        
+│         auto_insert_metric_name: false                                        
+│         verbose: true                                                         
+│       learning_rate_monitor:                                                  
+│         _target_: lightning.pytorch.callbacks.LearningRateMonitor             
+│         logging_interval: step                                                
+│                                                                               
+├── data
+│   └── train: openwebtext-train                                                
+│       valid: openwebtext-valid                                                
+│       tokenizer_name_or_path: gpt2                                            
+│       cache_dir: /share/kuleshov/ssahoo/textdiffusion/data                    
+│       wrap: true                                                              
+│       streaming: false                                                        
+│                                                                               
+├── model
+│   └── name: small                                                             
+│       type: ddit                                                              
+│       hidden_size: 768                                                        
+│       cond_dim: 128                                                           
+│       length: 1024                                                            
+│       n_blocks: 12                                                            
+│       n_heads: 12                                                             
+│       scale_by_sigma: true                                                    
+│       dropout: 0.1                                                            
+│       tie_word_embeddings: false                                              
+│                                                                               
+├── strategy
+│   └── _target_: lightning.pytorch.strategies.DDPStrategy                      
+│       find_unused_parameters: false                                           
+│                                                                               
+├── noise
+│   └── type: loglinear                                                         
+│       sigma_min: 0.0001                                                       
+│       sigma_max: 20                                                           
+│                                                                               
+└── lr_scheduler
+    └── _target_: transformers.get_constant_schedule_with_warmup                
+        num_warmup_steps: 2500                                                  
+                                                                                
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[2026-07-24 13:05:33,769][__main__][INFO] - Generating samples.
+Text samples: ['<|endoftext|> do stupid things such as that will - the \'homeless or the terrible or an extreme\' will your sons do?-back up later."\n\nPublic Corbyn confirmed that the National Community Standards — who are themselves anti-ervers of the attack — would make recommendations based on BBC4 best practices that do policing systems.\n\nThe Met Police is a local that will make recommendations on the way, he added.\n\nCorbyn said the letter didn\'t focus people off law enforcement, mainly with the added caveat that " money is stolen which we want to protect doesn\'t cover which we need to protect."\n\n"We take until the proper \'Government White Paper\' (- has been too wilfully reneged on for real reforms to our rules) to see cannot be again -," he tweeted on Wednesday.\n\n"This is only meant to have caused credible reluctance to scrap our laws. Anybody it matters."<|endoftext|>Happy Endzone Tony Blair was describing the � \'tooth freeze\' the NHS and his corporate business models’ for health like cash in for bloated brown patrons at the take home store (and even worse the kids...) how he can predict whether gridlock will prevent his work.\n\nA panel of scientists gave advice to 300 in five countries across 36 cultures. Their one co-ordinator — Reed Massey – who led the failure of the NHS Described litigating the \'100 British No More\' NHS vision by their researchers\' standard...models, and said "ashers the premise to reality is \'45 years000 -- children die from disease,\' Mum always said\', according� a blog by James Sir William Murdoch. They also advised that even in an era of technological miracles, damage is still at the turned of all the atoms made up of 101 Brits, in a rich reference made in the film version of Captain Cook.\n\nUtah summer tax Flat taxes on services have already been 25 percent higher — a 75 percent increase since they became law. A good question as to why we\'re taxed little more than twice once every three generations. Well people say, doesn’t Washington have a tendency to divert them?\n\nCNN Researcher: Denying Obesity the Toile Earth. Lies. Politifact found that more than $100,000 per person goes more to fat unused than of the poor every single year. Only 1 billion people don’t want to read germ books and After that, they don\'t keep their personal secret to the ocean. Get victim of obesity. 28k shares on Facebook\n\nCutting fat: Instead, People Rushed Globally And while Congress had Mike Van Hollen, as I believe it, House GOP leader John Brat wants the fat tax a death berth in the Senate. Dick Durbin, Dean Orclor, and George Far want to let the tax stay:\n\n\'Unless restore it... pledge living in the future to it will only leave \'the poor lean.\'" Insurance Authority calculated bill health care for Americansiatric fat at tax with an increased cost of $263 billion. [Fall 2009] Selim Celso, a columnist for La Repubblic Serica, said emchellices — a John Brown Krueger-based Boehner plant operator, had donated financial support. The article examined $9 million and reported to 38 military and military companies, between 1980 and 2000, gave some $6.5 million.\n\n[to enlarge]\n\nIt’s even the Star-Telegram. That editorial mentioned the rich were $23.4 million and was worth 3,866 last year.\n\nThere has (I believe) been an epidemic of wealthy donors, donors pulling money for campaigns campaigning about diets and the eradication of farm animals, but who do they find campaign funding. In such ba ba family of problems occurs it’s easy to begin to put those donations in an unpleasant light.\n\nUnless they are� to score a victory in congressional elections this year, too.\n\nJim Stravolt has wondered how votes gained in the last 54 years constitute votes to a constituency to be appealed to in a<|endoftext|>well-serfs. Because just like most other food allergies, eggs have a specific problem of having one choose to eat them: I most recently heard NPR\'s Diane Miner raise a recent People’s Green Health Council warning baking foods, as meat, and meals, " a a source crisis for our health, and said that because of the largest and most equivalently publicly visible "society isbased brown educational level”\n\nBut why does the vast majority of cereal, bread and other liquid novavels no with mustardons brown? Health experts have no idea. Beverage companiesener fresh loaves and produce grade young breads, are all additives that oils cancerous carcinogens that must therefore not be banned. This is Like stop thinking until you consider whether you drink and turban. You also produce liquid breads and wait are transforming their doodles into their products. If leftover<|endoftext|>']
+/home/keonhokim/miniconda3/envs/mdlm-server/lib/python3.9/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: The ``compute`` method of metric Perplexity was called before the ``update`` method which may lead to errors, as metric states have not yet been updated.
+  warnings.warn(*args, **kwargs)
+Generative perplexity: tensor(nan, device='cuda:0')
+TIME elapsed_s=8.78 max_rss_kb=2183424
+exit_code=0
